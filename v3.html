@@ -454,6 +454,28 @@ footer{padding:64px 0 40px}
 @media (max-width:760px){.news2{grid-template-columns:1fr;padding:24px}.paper{max-width:240px;margin:0 auto}}
 .stage{animation:agIn .4s both}
 .audit-left{display:grid;gap:0}
+
+/* Etapy firmy (jak "gdzie dziś jesteś") */
+.stages{max-width:1120px;margin:0 auto}
+.track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 22px}
+.track::before,.track-fill{content:"";position:absolute;left:12.5%;right:12.5%;top:50%;height:2px;margin-top:-1px;background:var(--mat-edge);border-radius:2px}
+.track-fill{right:auto;width:0;background:var(--accent);transition:width .5s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 12px rgba(255,77,0,.6)}
+.node{justify-self:center;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 15px/1 var(--display);z-index:1;transition:background .3s,color .3s}
+.node.on{background:var(--accent);color:#000;border-color:transparent}
+.stg-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stg{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:10px;padding:24px;cursor:pointer;color:var(--text);font:inherit;transition:transform .25s,border-color .25s,box-shadow .25s}
+.stg:hover{transform:translateY(-4px);border-color:var(--edge);box-shadow:var(--shadow)}
+.stg-k{font-size:13px;font-weight:700;color:var(--accent-text)}
+.stg-t{font:600 20px/1.25 var(--display);letter-spacing:-0.01em}
+.stg-d{font-size:15px;color:var(--text2)}
+.stg-n{margin-top:auto;padding-top:16px;border-top:1px solid var(--mat-edge);width:100%;font-size:15px}
+.stg-n small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);margin-bottom:6px}
+.stg-me{position:absolute;top:18px;right:18px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--accent);color:#000;opacity:0;transform:scale(.8);transition:opacity .25s,transform .25s}
+.stg[aria-pressed="true"]{border-color:rgba(255,77,0,.7);box-shadow:0 0 0 1px rgba(255,77,0,.5),0 20px 50px -20px rgba(255,77,0,.45)}
+.stg[aria-pressed="true"] .stg-me{opacity:1;transform:none}
+.stg-cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:center;text-align:center;color:var(--text2)}
+@media (max-width:900px){.stg-list{grid-template-columns:1fr 1fr}.track{display:none}}
+@media (max-width:560px){.stg-list{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -573,49 +595,16 @@ footer{padding:64px 0 40px}
 
 <section id="czas">
   <div class="wrap">
-    <div class="title"><h2>Gdzie można zaoszczędzić <span>czas pracy zespołu?</span></h2><p>Zaznacz, od których procesów zaczniemy audyt.</p></div>
-    <div class="save">
-      <div class="save-vis">
-        <div class="screen" aria-hidden="true">
-          <svg class="scene" data-scene="sales" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><rect width="800" height="600" fill="url(#sbg)"/><circle cx="560" cy="200" r="260" fill="url(#so)"/><circle cx="150" cy="480" r="260" fill="url(#sb)"/><rect width="800" height="600" fill="url(#sgrid)"/>
-            <g><rect x="80" y="150" width="150" height="190" rx="14" fill="rgba(20,24,30,.92)" stroke="rgba(255,255,255,.18)"/><rect x="100" y="180" width="90" height="6" rx="3" fill="rgba(255,255,255,.28)"/><rect x="100" y="200" width="110" height="6" rx="3" fill="rgba(255,255,255,.28)"/><text x="100" y="320" class="t12 o">PDF</text></g>
-            <g><rect x="94" y="164" width="150" height="190" rx="14" fill="rgba(20,24,30,.92)" stroke="rgba(255,255,255,.18)"/><rect x="114" y="194" width="90" height="6" rx="3" fill="rgba(255,255,255,.28)"/><rect x="114" y="214" width="110" height="6" rx="3" fill="rgba(255,255,255,.28)"/><text x="114" y="334" class="t12 o">PDF</text></g>
-            <g><rect x="108" y="178" width="150" height="190" rx="14" fill="rgba(20,24,30,.92)" stroke="rgba(255,255,255,.18)"/><rect x="128" y="208" width="90" height="6" rx="3" fill="rgba(255,255,255,.28)"/><rect x="128" y="228" width="110" height="6" rx="3" fill="rgba(255,255,255,.28)"/><rect x="128" y="248" width="70" height="6" rx="3" fill="rgba(255,255,255,.28)"/><text x="128" y="348" class="t12 o">PDF</text></g>
-            <path d="M260 270 C340 270 360 240 440 240" stroke="#FF4D00" stroke-width="2.5" fill="none" stroke-dasharray="6 8" class="an-flow"/>
-            <g class="an-pop d1"><rect x="450" y="150" width="270" height="44" rx="12" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.18)"/><text x="468" y="178" class="t13">NRD-750 · 120 szt.</text><circle cx="696" cy="172" r="9" fill="#FF4D00"/></g>
-            <g class="an-pop d2"><rect x="450" y="206" width="270" height="44" rx="12" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.18)"/><text x="468" y="234" class="t13">NRD-500 · 80 szt.</text><circle cx="696" cy="228" r="9" fill="#FF4D00"/></g>
-            <g class="an-pop d3"><rect x="450" y="262" width="270" height="44" rx="12" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.18)"/><text x="468" y="290" class="t13">NRD-KUB · 60 szt.</text><circle cx="696" cy="284" r="9" fill="#FF4D00"/></g>
-            <g class="an-pop d4"><rect x="450" y="318" width="270" height="44" rx="12" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.18)"/><text x="468" y="346" class="t13">NRD-ZAK · 200 szt.</text><circle cx="696" cy="340" r="9" fill="#FF4D00"/></g>
-          </svg>
-          <svg class="scene" data-scene="mkt" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" hidden><rect width="800" height="600" fill="url(#sbg)"/><circle cx="400" cy="180" r="260" fill="url(#so)"/><circle cx="700" cy="520" r="260" fill="url(#sb)"/><rect width="800" height="600" fill="url(#sgrid)"/>
-            <g><rect x="110" y="110" width="170" height="170" rx="16" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.18)"/><rect x="126" y="126" width="138" height="88" rx="10" fill="rgba(255,255,255,.10)"/><rect x="126" y="230" width="110" height="6" rx="3" fill="rgba(255,255,255,.28)"/><rect x="126" y="246" width="70" height="6" rx="3" fill="rgba(255,255,255,.18)"/></g>
-            <g class="an-float"><rect x="310" y="110" width="170" height="170" rx="16" fill="rgba(255,255,255,.06)" stroke="#FF4D00"/><rect x="326" y="126" width="138" height="88" rx="10" fill="rgba(255,77,0,.75)"/><rect x="326" y="230" width="110" height="6" rx="3" fill="rgba(255,255,255,.28)"/><rect x="326" y="246" width="70" height="6" rx="3" fill="rgba(255,255,255,.18)"/></g>
-            <g><rect x="510" y="110" width="170" height="170" rx="16" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.18)"/><rect x="526" y="126" width="138" height="88" rx="10" fill="rgba(255,255,255,.10)"/><rect x="526" y="230" width="110" height="6" rx="3" fill="rgba(255,255,255,.28)"/><rect x="526" y="246" width="70" height="6" rx="3" fill="rgba(255,255,255,.18)"/></g>
-            <g><rect x="110" y="310" width="170" height="170" rx="16" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.18)"/><rect x="126" y="326" width="138" height="88" rx="10" fill="rgba(255,255,255,.10)"/><rect x="126" y="430" width="110" height="6" rx="3" fill="rgba(255,255,255,.28)"/><rect x="126" y="446" width="70" height="6" rx="3" fill="rgba(255,255,255,.18)"/></g>
-            <g><rect x="310" y="310" width="170" height="170" rx="16" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.18)"/><rect x="326" y="326" width="138" height="88" rx="10" fill="rgba(255,255,255,.10)"/><rect x="326" y="430" width="110" height="6" rx="3" fill="rgba(255,255,255,.28)"/><rect x="326" y="446" width="70" height="6" rx="3" fill="rgba(255,255,255,.18)"/></g>
-            <g><rect x="510" y="310" width="170" height="170" rx="16" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.18)"/><rect x="526" y="326" width="138" height="88" rx="10" fill="rgba(255,255,255,.10)"/><rect x="526" y="430" width="110" height="6" rx="3" fill="rgba(255,255,255,.28)"/><rect x="526" y="446" width="70" height="6" rx="3" fill="rgba(255,255,255,.18)"/></g>
-          </svg>
-          <svg class="scene" data-scene="cs" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" hidden><rect width="800" height="600" fill="url(#sbg)"/><circle cx="620" cy="420" r="260" fill="url(#so)"/><circle cx="160" cy="140" r="260" fill="url(#sb)"/><rect width="800" height="600" fill="url(#sgrid)"/>
-            <g class="an-pop d1"><rect x="120" y="140" width="300" height="52" rx="18" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.18)"/><text x="140" y="172" class="t14">Czy ten model pasuje do auta?</text></g>
-            <g class="an-pop d2"><rect x="360" y="220" width="320" height="52" rx="18" fill="#FF4D00"/><text x="380" y="252" class="t14 k">Tak, pasuje do rocznika 2018-2023.</text></g>
-            <g class="an-pop d3"><rect x="140" y="300" width="240" height="52" rx="18" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.18)"/><text x="160" y="332" class="t14">A dostawa do piątku?</text></g>
-            <g class="an-pop d4"><rect x="380" y="380" width="300" height="52" rx="18" fill="#FF4D00"/><text x="400" y="412" class="t14 k">Wyślemy dziś, kurier w czwartek.</text></g>
-            <g class="an-type"><circle cx="160" cy="480" r="5" fill="#fff"/><circle cx="176" cy="480" r="5" fill="#fff"/><circle cx="192" cy="480" r="5" fill="#fff"/></g>
-          </svg>
-          <svg class="scene" data-scene="team" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" hidden><rect width="800" height="600" fill="url(#sbg)"/><circle cx="420" cy="480" r="260" fill="url(#so)"/><circle cx="650" cy="120" r="260" fill="url(#sb)"/><rect width="800" height="600" fill="url(#sgrid)"/>
-            <text x="100" y="120" class="t13 m">Do zrobienia</text><text x="310" y="120" class="t13 m">W toku</text><text x="520" y="120" class="t13 m">Gotowe</text>
-            <g fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.18)"><rect x="100" y="140" width="180" height="56" rx="12"/><rect x="100" y="210" width="180" height="56" rx="12"/><rect x="100" y="280" width="180" height="56" rx="12"/><rect x="310" y="140" width="180" height="56" rx="12"/><rect x="310" y="210" width="180" height="56" rx="12"/><rect x="520" y="140" width="180" height="56" rx="12"/><rect x="520" y="210" width="180" height="56" rx="12"/><rect x="520" y="280" width="180" height="56" rx="12"/></g>
-            <g fill="rgba(255,255,255,.28)"><rect x="114" y="160" width="120" height="6" rx="3"/><rect x="114" y="230" width="120" height="6" rx="3"/><rect x="114" y="300" width="120" height="6" rx="3"/><rect x="324" y="160" width="120" height="6" rx="3"/><rect x="324" y="230" width="120" height="6" rx="3"/><rect x="534" y="160" width="120" height="6" rx="3"/><rect x="534" y="230" width="120" height="6" rx="3"/><rect x="534" y="300" width="120" height="6" rx="3"/></g>
-            <g class="an-move"><rect x="310" y="400" width="180" height="56" rx="12" fill="#FF4D00"/><rect x="324" y="420" width="120" height="6" rx="3" fill="#0A0A0A"/><rect x="324" y="436" width="80" height="6" rx="3" fill="rgba(10,10,10,.5)"/></g>
-          </svg>
-          <div class="screen-cap glass"><b id="save-area">Sprzedaż</b><span id="save-hint">przykład: zamówienia z PDF</span></div>
-        </div>
-      </div>
-      <div class="save-list">
-        <div class="save-count"><b id="pain-cnt">0</b><span>/10<br>zaznaczone</span></div>
-        <ul class="pains" id="pains" aria-label="Procesy do audytu"></ul>
-        <a class="btn btn-primary" href="#audyt" style="margin-top:24px">Umówmy wstępny audyt</a>
-      </div>
+    <div class="title"><h2>Na którym etapie jest Twoja firma? <span>Zaczniemy od następnego kroku.</span></h2><p>Nieważne, czy wszystko stoi na Excelu, czy macie już pierwsze automatyzacje. Kliknij etap, w którym rozpoznajesz swoją firmę.</p></div>
+    <div class="stages">
+      <div class="track" aria-hidden="true"><i class="track-fill" id="track-fill"></i><span class="node glass">1</span><span class="node glass">2</span><span class="node glass">3</span><span class="node glass">4</span></div>
+      <ol class="stg-list">
+        <li><button type="button" class="stg mat" aria-pressed="false" data-i="0"><span class="stg-k">Etap 1</span><span class="stg-t">Wszystko robicie ręcznie</span><span class="stg-d">Zamówienia przepisywane z PDF, odpowiedzi kopiowane z Worda, raporty składane w Excelu.</span><span class="stg-n"><small>Następny krok</small>Wybieramy jeden proces, który zjada najwięcej godzin, i automatyzujemy go w 2-6 tygodni.</span><span class="stg-me" aria-hidden="true">To my</span></button></li>
+        <li><button type="button" class="stg mat" aria-pressed="false" data-i="1"><span class="stg-k">Etap 2</span><span class="stg-t">Próbujecie AI na własną rękę</span><span class="stg-d">Ktoś pisze opisy w ChatGPT, ktoś odpowiada nim klientom. Bez zasad i bez pomiaru efektu.</span><span class="stg-n"><small>Następny krok</small>Ustalamy bezpieczny sposób pracy z AI na danych firmy i podpinamy go do Waszych narzędzi.</span><span class="stg-me" aria-hidden="true">To my</span></button></li>
+        <li><button type="button" class="stg mat" aria-pressed="false" data-i="2"><span class="stg-k">Etap 3</span><span class="stg-t">Automatyzacje działają osobno</span><span class="stg-d">Sklep, ERP i poczta nie rozmawiają ze sobą, więc dane wciąż przepisujecie między systemami.</span><span class="stg-n"><small>Następny krok</small>Łączymy narzędzia w jeden przepływ danych i stawiamy na nim agenta AI.</span><span class="stg-me" aria-hidden="true">To my</span></button></li>
+        <li><button type="button" class="stg mat" aria-pressed="false" data-i="3"><span class="stg-k">Etap 4</span><span class="stg-t">Agent AI pracuje na co dzień</span><span class="stg-d">Pierwsze procesy działają. Teraz chodzi o kolejne działy i pewność, że wszystko się opłaca.</span><span class="stg-n"><small>Następny krok</small>Mierzymy efekt co miesiąc i rozwijamy kolejne obszary: sprzedaż, marketing, obsługę.</span><span class="stg-me" aria-hidden="true">To my</span></button></li>
+      </ol>
+      <p class="stg-cta" aria-live="polite"><span id="stg-msg">Wybierz etap, a na rozmowie zaczniemy dokładnie od niego.</span> <a class="btn btn-primary" href="#start">Umówmy wstępny audyt</a></p>
     </div>
   </div>
 </section>
@@ -757,7 +746,7 @@ footer{padding:64px 0 40px}
           <div class="field"><label for="f-firm">Firma i strona www</label><input id="f-firm" autocomplete="organization"></div>
           <div class="field"><label for="f-sys">Z jakich systemów korzystacie?</label><input id="f-sys" placeholder="np. BaseLinker, Shoper, Gmail"></div>
           <div class="field"><span class="lab">Kim jesteście?</span><div class="topics" role="radiogroup" aria-label="Kim jesteście?" id="prof"><button type="button" class="chip" role="radio" aria-checked="true">Marka / producent</button><button type="button" class="chip" role="radio" aria-checked="false">Sklep e-commerce</button></div></div>
-          <div class="field"><span class="lab">Co omówimy? Zaznaczenia z sekcji wyżej są już tutaj.</span><div class="topics" id="topics" role="group" aria-label="Tematy audytu"></div></div>
+          <div class="field"><span class="lab">Co omówimy? Zaznacz procesy, które zabierają Wam najwięcej czasu.</span><div class="topics" id="topics" role="group" aria-label="Tematy audytu"></div></div>
           <div class="row"><span style="font-size:13px;color:var(--text2)" id="topic-msg" aria-live="polite">Bez zaznaczeń pomożemy wybrać proces na rozmowie.</span><button class="btn btn-primary" type="submit">Zarezerwuj termin</button></div>
           <p class="legal">Administratorem danych jest 7N Digital Marketing Sp. z o.o. <a href="#">Polityka prywatności</a></p>
         </form>
@@ -975,29 +964,19 @@ footer{padding:64px 0 40px}
     });
   });
 
-  /* Oszczędności + tematy w rezerwacji (wspólny stan) */
-  var painsEl = $('#pains'), topicsEl = $('#topics');
+  /* Tematy audytu w rezerwacji */
+  var topicsEl = $('#topics');
   function syncSel() {
     var n = 0;
     PAINS.forEach(function (p, i) {
-      painsEl.children[i].firstChild.setAttribute('aria-pressed', !!sel[i]);
       topicsEl.children[i].setAttribute('aria-pressed', !!sel[i]);
       if (sel[i]) n++;
     });
-    $('#pain-cnt').textContent = n;
     $('#topic-msg').textContent = n ? 'Omówimy: ' + n + ' ' + (n === 1 ? 'temat' : (n < 5 ? 'tematy' : 'tematów')) + ' i policzymy, ile godzin oddają.' : 'Bez zaznaczeń pomożemy wybrać proces na rozmowie.';
-    $('#start-text').textContent = n ? 'Omówimy ' + n + ' zaznaczone obszary i policzymy, ile godzin oddają.' : 'Bezpłatnie, online. Po rozmowie dostajesz raport z wyceną.';
+    $('#start-text').textContent = (window.stageLine ? window.stageLine + ' ' : '') + (n ? 'Omówimy ' + n + ' zaznaczone obszary i policzymy, ile godzin oddają.' : 'Bezpłatnie, online. Po rozmowie dostajesz raport z wyceną.');
   }
+  window.syncSel = syncSel;
   PAINS.forEach(function (p, i) {
-    var li = document.createElement('li'), b = document.createElement('button');
-    b.type = 'button'; b.className = 'pain';
-    b.innerHTML = '<span class="box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>' + p[0] + '<small>' + AREA[p[1]] + '</small><span class="ai">AI: ' + p[2] + '</span></span>';
-    b.addEventListener('click', function () {
-      sel[i] = !sel[i]; syncSel();
-      [].forEach.call(painsEl.children, function (x) { x.firstChild.classList.toggle('open', x.firstChild === b); });
-      if (window.setScene) window.setScene(p[1]);
-    });
-    li.appendChild(b); painsEl.appendChild(li);
     var c = document.createElement('button');
     c.type = 'button'; c.className = 'chip'; c.textContent = p[0];
     c.addEventListener('click', function () { sel[i] = !sel[i]; syncSel(); });
@@ -1008,6 +987,21 @@ footer{padding:64px 0 40px}
   });
   syncSel();
 
+
+  /* Etapy firmy */
+  var STN = ['Wszystko robicie ręcznie', 'Próbujecie AI na własną rękę', 'Automatyzacje działają osobno', 'Agent AI pracuje na co dzień'];
+  var stgs = [].slice.call(document.querySelectorAll('.stg')), nodes = [].slice.call(document.querySelectorAll('.node'));
+  stgs.forEach(function (b, i) {
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      stgs.forEach(function (x) { x.setAttribute('aria-pressed', on && x === b); });
+      nodes.forEach(function (n, k) { n.classList.toggle('on', on && k <= i); });
+      $('#track-fill').style.width = on ? (i * 25) + '%' : '0';
+      $('#stg-msg').textContent = on ? 'Etap ' + (i + 1) + ': ' + STN[i] + '. Na rozmowie zaczniemy od następnego kroku.' : 'Wybierz etap, a na rozmowie zaczniemy dokładnie od niego.';
+      window.stageLine = on ? 'Zaczniemy od etapu ' + (i + 1) + '.' : '';
+      if (window.syncSel) window.syncSel();
+    });
+  });
   /* Rezerwacja */
   var SL = ['9:00', '10:00', '11:30', '13:00', '14:30', '16:00'];
   var DOW = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'];
