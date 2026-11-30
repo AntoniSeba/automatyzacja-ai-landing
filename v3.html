@@ -291,10 +291,174 @@ footer{padding:64px 0 40px}
 .ok{color:var(--text)!important;font-weight:600}
 @media (max-width:760px){.foot{grid-template-columns:1fr}.foot .two{grid-template-columns:1fr}.foot .contact,.foot .side{padding:22px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ---------- Wizualizacje (sceny jak w v1, w szkle) ---------- */
+.screen{position:relative;border-radius:var(--r);overflow:hidden;background:#0B0D10;box-shadow:0 0 0 1px var(--edge),inset 0 1px 0 var(--edge-hi),var(--shadow);aspect-ratio:4/3}
+.screen svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.screen svg[hidden]{display:none}
+.screen text{font-family:'Archivo',sans-serif;fill:rgba(255,255,255,.92);font-weight:600}
+.screen .t12{font-size:12px;font-weight:700}.screen .t13{font-size:13px}.screen .t14{font-size:14px}.screen .t15{font-size:15px}.screen .t34{font-size:34px;font-weight:800}
+.screen .o{fill:#FF4D00}.screen .k{fill:#0A0A0A}.screen .m{fill:rgba(255,255,255,.6)}.screen .c{text-anchor:middle}
+.screen-cap{position:absolute;left:16px;bottom:16px;right:16px;display:flex;align-items:baseline;gap:10px;padding:10px 16px;border-radius:16px;color:#F5F5F7;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border-color:rgba(255,255,255,.2)}
+.screen-cap b{font-size:15px}.screen-cap span{font-size:13px;color:rgba(245,245,247,.75)}
+.an-flow{animation:anFlow 1.4s linear infinite}@keyframes anFlow{to{stroke-dashoffset:-28}}
+.an-flow2{animation:anFlow2 2s linear infinite}@keyframes anFlow2{to{stroke-dashoffset:-12}}
+.an-pop{animation:anPop 6s ease infinite;transform-box:fill-box;transform-origin:center}.an-pop.d1{animation-delay:.2s}.an-pop.d2{animation-delay:.9s}.an-pop.d3{animation-delay:1.6s}.an-pop.d4{animation-delay:2.3s}
+@keyframes anPop{0%{opacity:0;transform:scale(.85)}10%,85%{opacity:1;transform:none}100%{opacity:0}}
+.an-type circle{animation:anType 1.2s ease-in-out infinite}.an-type circle:nth-child(2){animation-delay:.2s}.an-type circle:nth-child(3){animation-delay:.4s}@keyframes anType{50%{opacity:.2}}
+.an-move{animation:anMove 7s ease-in-out infinite;transform-box:fill-box}@keyframes anMove{0%,15%{transform:translate(-210px,-120px)}45%,60%{transform:translate(0,-120px)}85%,100%{transform:translate(210px,-120px)}}
+.an-float{animation:anFloat 6s ease-in-out infinite;transform-box:fill-box}@keyframes anFloat{50%{transform:translateY(-10px)}}
+.an-eq{animation:anEq 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.an-eq.d2{animation-delay:-.3s}.an-eq.d3{animation-delay:-.6s}.an-eq.d4{animation-delay:-.9s}@keyframes anEq{50%{transform:scaleY(.35)}}
+.an-spin{animation:anSpin 14s linear infinite}@keyframes anSpin{to{transform:rotate(360deg)}}
+.an-draw{animation:anDraw 5s ease-in-out infinite}@keyframes anDraw{0%{stroke-dashoffset:900}55%,100%{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){[class*="an-"],[class*="an-"] *{animation:none!important}}
+
+/* Oszczędności */
+.save{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:start}
+.save-vis{position:sticky;top:100px}
+.save-count{display:flex;align-items:flex-end;gap:10px;margin-bottom:18px}
+.save-count b{font:700 72px/.85 var(--display);letter-spacing:-0.04em;color:var(--accent-text)}
+.save-count span{font-size:13px;color:var(--text2);line-height:1.2;padding-bottom:4px}
+.pains{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pain{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 14px 10px 10px;border-radius:18px;cursor:pointer;font:500 15px/1.3 var(--body);color:var(--text);border:1px solid var(--mat-edge);background:var(--mat);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.pain .box{width:28px;height:28px;border-radius:9px;border:1.5px solid var(--text2);display:flex;align-items:center;justify-content:center;color:#000}
+.pain[aria-pressed="true"]{border-color:rgba(255,77,0,.6)}
+.pain[aria-pressed="true"] .box{background:var(--accent);border-color:var(--accent)}
+.pain .box svg{opacity:0}.pain[aria-pressed="true"] .box svg{opacity:1}
+.pain small{display:block;font-size:12px;color:var(--text2);margin-top:2px}
+.pain .ai{display:none;font-size:13px;color:var(--accent-text);margin-top:6px}
+.pain.open .ai{display:block}
+@media (max-width:900px){.save{grid-template-columns:1fr}.save-vis{position:static}}
+
+/* Agent: orbita */
+.agent{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+.ag-num{font:700 clamp(80px,10vw,128px)/.85 var(--display);letter-spacing:-0.05em;color:var(--accent-text)}
+.ag-title{font:600 clamp(30px,3.4vw,42px)/1.05 var(--display);letter-spacing:-0.03em;margin:18px 0 10px}
+.ag-desc{font-size:19px;color:var(--text2);max-width:460px}
+.ag-num,.ag-title,.ag-desc,#ag-ex{animation:agIn .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes agIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ag-dots{display:flex;gap:6px;margin:24px 0}
+.ag-dots i{height:4px;width:18px;border-radius:2px;background:var(--mat-edge);transition:width .3s,background .3s}
+.ag-dots i.on{width:40px;background:var(--accent)}
+.ag-ex{padding:18px 20px;max-width:500px}
+.ag-ex .lab{display:block;font-size:12px;font-weight:700;color:var(--text2);margin-bottom:6px}
+.ag-ex p{font-size:17px}
+.ag-long{font-size:15px!important;color:var(--text2);margin-top:6px}
+.ag-ex details.more summary{min-height:36px;font-size:14px}
+.orbit{position:relative;width:100%;max-width:560px;aspect-ratio:1;margin:0 auto;color:var(--text)}
+.orbit>svg{position:absolute;inset:0;width:100%;height:100%}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30%;aspect-ratio:1;border-radius:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;z-index:1}
+.hub b{font:700 clamp(30px,3.6vw,44px)/1 var(--display);letter-spacing:-0.04em}
+.hub span{font-size:12px;color:var(--text2)}
+.sat{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:0;cursor:pointer;color:var(--text);font:600 14px/1.2 var(--body);width:120px;z-index:2}
+.sat .ic{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .3s,background .3s}
+.sat[aria-pressed="true"] .ic{background:var(--accent);color:#000;transform:scale(1.12);border-color:transparent;box-shadow:0 0 0 8px rgba(255,77,0,.18),0 12px 30px -8px rgba(255,77,0,.6)}
+@media (max-width:900px){.agent{grid-template-columns:1fr}.orbit{max-width:420px;order:-1}.sat{width:90px;font-size:12px}.sat .ic{width:48px;height:48px}}
+
+/* Technologie: hub */
+.techhub{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:28px 300px;align-items:center}
+.techhub .wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.techhub .hub{width:128px;height:128px;aspect-ratio:auto;box-shadow:0 0 0 10px rgba(255,77,0,.08),0 0 60px -10px rgba(255,77,0,.5),inset 0 1px 0 var(--edge-hi)}
+.techhub .tools-card{position:relative;z-index:1}
+@media (max-width:1000px){.techhub{gap:16px 200px}.techhub .hub{width:100px;height:100px}}
+@media (max-width:760px){.techhub{grid-template-columns:1fr;gap:14px}.techhub .wires,.techhub .hub{display:none}}
+
+/* Etapy: akordeon poziomy */
+.acc{display:flex;gap:12px;height:520px}
+.panel{position:relative;overflow:hidden;flex:0 0 112px;transition:flex .6s cubic-bezier(.2,.7,.2,1);display:flex}
+.panel[aria-expanded="true"]{flex:1 1 auto}
+.p-head{flex:none;width:112px;height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:22px;background:none;border:0;color:var(--text);cursor:pointer;text-align:left;font:inherit}
+.panel[aria-expanded="true"] .p-head{display:none}
+.p-n{font:700 34px/1 var(--display);letter-spacing:-0.03em;color:var(--text2)}
+.p-v{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;gap:10px;align-items:center}
+.p-v b{font:600 20px/1 var(--display)}.p-v small{font-size:13px;color:var(--text2)}
+.p-body{display:none;position:relative;flex:1;min-width:0}
+.panel[aria-expanded="true"] .p-body{display:block}
+.p-body .screen{position:absolute;inset:0;border-radius:0;aspect-ratio:auto;box-shadow:none}
+.p-body .screen::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.75))}
+.p-info{position:absolute;left:28px;right:28px;bottom:26px;color:#F5F5F7;animation:agIn .5s .15s both}
+.p-k{font-size:13px;font-weight:700;color:#FF7A3D}
+.p-info h3{font:700 clamp(30px,3.4vw,44px)/1.05 var(--display);letter-spacing:-0.03em;margin:8px 0 6px}
+.p-info p{color:rgba(245,245,247,.82);font-size:17px;max-width:520px}
+.p-get{display:inline-block;margin-top:16px;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;color:#F5F5F7;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.06));border-color:rgba(255,255,255,.22)}
+@media (max-width:900px){
+  .acc{flex-direction:column;height:auto}
+  .panel{flex:none!important;display:block}
+  .p-head{width:100%;height:auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding:16px 18px}
+  .p-v{writing-mode:horizontal-tb;transform:none}
+  .p-n{font-size:22px}
+  .p-body{height:420px}
+}
+
+/* Bezpieczeństwo */
+.laws{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:-24px 0 40px}
+.laws span{padding:10px 20px;border-radius:999px;font-weight:700;font-size:15px}
+.sec{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
+.pz{padding:12px;overflow:hidden}
+.pz-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.pz-tabs button{border:0;background:transparent;color:var(--text2);border-radius:14px;padding:10px 8px;text-align:left;font:600 13px/1.25 var(--body);cursor:pointer;min-height:56px}
+.pz-tabs button small{display:block;font-size:11px;opacity:.8}
+.pz-tabs button[aria-selected="true"]{background:var(--accent);color:#000}
+.pz-bar{height:3px;border-radius:2px;background:var(--mat-edge);margin:10px 4px 0;overflow:hidden}
+.pz-bar i{display:block;height:100%;width:0;background:var(--accent)}
+.pz-bar i.run{animation:pzRun 3.2s linear forwards}@keyframes pzRun{to{width:100%}}
+.pz-stage{padding:28px 16px 18px;min-height:250px}
+.pz-step{animation:agIn .45s both}
+.bubble{font-size:19px;line-height:1.55;padding:20px 22px;border-radius:22px 22px 22px 6px;background:var(--field);border:1px solid var(--mat-edge)}
+.bubble.ai{border-radius:22px;border-color:rgba(255,77,0,.45)}
+.bubble.out{border-radius:22px 22px 6px 22px;background:rgba(255,77,0,.14);border-color:rgba(255,77,0,.35)}
+.bubble .lab{display:block;font-size:12px;font-weight:700;color:var(--text2);margin-bottom:6px}
+.pz-cap{margin-top:16px;font-weight:600;color:var(--accent-text)}
+.measures2 details{border-bottom:1px solid var(--mat-edge)}
+.measures2 summary{display:grid;grid-template-columns:1fr auto 20px;gap:12px;align-items:center;min-height:58px;cursor:pointer;list-style:none;font-weight:600}
+.measures2 summary::-webkit-details-marker{display:none}
+.measures2 summary em{font-style:normal;font-size:12px;font-weight:700;color:var(--accent-text);white-space:nowrap}
+.measures2 summary svg{color:var(--text2);transition:transform .2s}
+.measures2 details[open] summary svg{transform:rotate(45deg)}
+.measures2 details p{color:var(--text2);font-size:15px;padding:0 30px 16px 0}
+.measures2 .small-note{margin-top:18px;font-size:14px;color:var(--text2)}
+.measures2{padding:8px 26px 22px}
+@media (max-width:900px){.sec{grid-template-columns:1fr}.pz-tabs{grid-template-columns:1fr 1fr}}
+
+/* Audyt: linijka */
+.ruler-wrap{padding:24px 28px 28px;margin-bottom:16px}
+.ruler-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ruler-head b{font:600 20px/1.2 var(--display)}.ruler-head span{font-size:13px;color:var(--text2)}
+.ruler{display:flex;gap:4px}
+.seg-b{border:0;cursor:pointer;text-align:left;padding:12px 12px 14px;border-radius:14px;background:var(--field);color:var(--text);font:600 14px/1.25 var(--body);min-height:72px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;border:1px solid var(--mat-edge);min-width:0}
+.seg-b small{font-size:11px;color:var(--text2);font-weight:700}
+.seg-b[aria-selected="true"]{background:var(--accent);color:#000;border-color:transparent}
+.seg-b[aria-selected="true"] small{color:rgba(0,0,0,.65)}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin:8px 2px 0}
+.stage{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:start;margin-top:22px;padding-top:22px;border-top:1px solid var(--mat-edge)}
+.stage .big{font:700 56px/.9 var(--display);letter-spacing:-0.04em;color:var(--accent-text)}
+.stage .big small{display:block;font-size:14px;color:var(--text2);letter-spacing:0;margin-top:6px}
+.stage h4{font:600 22px/1.2 var(--display);margin:0 0 10px}
+.stage ol{margin:0;padding-left:18px;color:var(--text2)}
+.stage .res{padding:14px 16px;border-radius:16px;max-width:240px;font-size:14px}
+.stage .res b{display:block;font-size:12px;color:var(--text2);margin-bottom:4px}
+.after48{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:18px;margin-bottom:14px}
+.after48 b{font:700 28px/1 var(--display);color:var(--accent-text);flex:none}
+@media (max-width:900px){.ruler{overflow-x:auto}.seg-b{flex:0 0 140px!important}.stage{grid-template-columns:1fr}.ticks{display:none}}
+
+/* Newsletter: makieta listy */
+.news2{display:grid;grid-template-columns:1fr 280px;gap:28px;align-items:center;max-width:860px;margin:56px auto 0;padding:32px;text-align:left}
+.paper{background:#fff;color:#111;border-radius:14px;padding:20px 18px;transform:rotate(3deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.05)}
+.paper small{display:block;font-size:9px;font-weight:700;color:#777;letter-spacing:.06em}
+.paper b{display:block;font:700 22px/1.05 var(--display);margin:8px 0 12px}
+.paper ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.paper li{display:flex;align-items:center;gap:8px;font-size:11px;color:#555}
+.paper li i{width:12px;height:12px;border-radius:4px;border:1.5px solid #bbb;flex:none}
+.paper li.on i{background:#FF4D00;border-color:#FF4D00}
+.paper li span{height:5px;border-radius:3px;background:#e5e5e5;flex:1}
+@media (max-width:760px){.news2{grid-template-columns:1fr;padding:24px}.paper{max-width:240px;margin:0 auto}}
+.stage{animation:agIn .4s both}
+.audit-left{display:grid;gap:0}
 </style>
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B0D10"/><stop offset="1" stop-color="#1C222B"/></linearGradient><radialGradient id="so"><stop offset="0" stop-color="#FF4D00" stop-opacity=".5"/><stop offset="1" stop-color="#FF4D00" stop-opacity="0"/></radialGradient><radialGradient id="sb"><stop offset="0" stop-color="#3D7BFF" stop-opacity=".35"/><stop offset="1" stop-color="#3D7BFF" stop-opacity="0"/></radialGradient><pattern id="sgrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern></defs></svg>
 
 <header class="nav glass">
   <a class="brand" href="#top" aria-label="automatyzacja-ai, strona główna"><img class="znak" src="assets/logo-znak.png" alt="" width="218" height="182"><img src="assets/logo-napis.png" alt="automatyzacja-ai" width="1596" height="186"></a>
@@ -410,47 +574,85 @@ footer{padding:64px 0 40px}
 <section id="czas">
   <div class="wrap">
     <div class="title"><h2>Gdzie można zaoszczędzić <span>czas pracy zespołu?</span></h2><p>Zaznacz, od których procesów zaczniemy audyt.</p></div>
-    <div class="pains" id="pains" role="group" aria-label="Procesy do audytu"></div>
-    <div class="pain-out" aria-live="polite">
-      <div id="pain-detail"><span class="ai">AI</span><p class="muted" style="color:var(--text2)">Kliknij proces, żeby zobaczyć, co przejmuje AI.</p></div>
-      <p class="cnt"><span id="pain-cnt">0</span> / 10 zaznaczone · <a class="link" href="#audyt" style="min-height:auto">Umówmy wstępny audyt</a></p>
+    <div class="save">
+      <div class="save-vis">
+        <div class="screen" aria-hidden="true">
+          <svg class="scene" data-scene="sales" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><rect width="800" height="600" fill="url(#sbg)"/><circle cx="560" cy="200" r="260" fill="url(#so)"/><circle cx="150" cy="480" r="260" fill="url(#sb)"/><rect width="800" height="600" fill="url(#sgrid)"/>
+            <g><rect x="80" y="150" width="150" height="190" rx="14" fill="rgba(20,24,30,.92)" stroke="rgba(255,255,255,.18)"/><rect x="100" y="180" width="90" height="6" rx="3" fill="rgba(255,255,255,.28)"/><rect x="100" y="200" width="110" height="6" rx="3" fill="rgba(255,255,255,.28)"/><text x="100" y="320" class="t12 o">PDF</text></g>
+            <g><rect x="94" y="164" width="150" height="190" rx="14" fill="rgba(20,24,30,.92)" stroke="rgba(255,255,255,.18)"/><rect x="114" y="194" width="90" height="6" rx="3" fill="rgba(255,255,255,.28)"/><rect x="114" y="214" width="110" height="6" rx="3" fill="rgba(255,255,255,.28)"/><text x="114" y="334" class="t12 o">PDF</text></g>
+            <g><rect x="108" y="178" width="150" height="190" rx="14" fill="rgba(20,24,30,.92)" stroke="rgba(255,255,255,.18)"/><rect x="128" y="208" width="90" height="6" rx="3" fill="rgba(255,255,255,.28)"/><rect x="128" y="228" width="110" height="6" rx="3" fill="rgba(255,255,255,.28)"/><rect x="128" y="248" width="70" height="6" rx="3" fill="rgba(255,255,255,.28)"/><text x="128" y="348" class="t12 o">PDF</text></g>
+            <path d="M260 270 C340 270 360 240 440 240" stroke="#FF4D00" stroke-width="2.5" fill="none" stroke-dasharray="6 8" class="an-flow"/>
+            <g class="an-pop d1"><rect x="450" y="150" width="270" height="44" rx="12" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.18)"/><text x="468" y="178" class="t13">NRD-750 · 120 szt.</text><circle cx="696" cy="172" r="9" fill="#FF4D00"/></g>
+            <g class="an-pop d2"><rect x="450" y="206" width="270" height="44" rx="12" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.18)"/><text x="468" y="234" class="t13">NRD-500 · 80 szt.</text><circle cx="696" cy="228" r="9" fill="#FF4D00"/></g>
+            <g class="an-pop d3"><rect x="450" y="262" width="270" height="44" rx="12" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.18)"/><text x="468" y="290" class="t13">NRD-KUB · 60 szt.</text><circle cx="696" cy="284" r="9" fill="#FF4D00"/></g>
+            <g class="an-pop d4"><rect x="450" y="318" width="270" height="44" rx="12" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.18)"/><text x="468" y="346" class="t13">NRD-ZAK · 200 szt.</text><circle cx="696" cy="340" r="9" fill="#FF4D00"/></g>
+          </svg>
+          <svg class="scene" data-scene="mkt" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" hidden><rect width="800" height="600" fill="url(#sbg)"/><circle cx="400" cy="180" r="260" fill="url(#so)"/><circle cx="700" cy="520" r="260" fill="url(#sb)"/><rect width="800" height="600" fill="url(#sgrid)"/>
+            <g><rect x="110" y="110" width="170" height="170" rx="16" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.18)"/><rect x="126" y="126" width="138" height="88" rx="10" fill="rgba(255,255,255,.10)"/><rect x="126" y="230" width="110" height="6" rx="3" fill="rgba(255,255,255,.28)"/><rect x="126" y="246" width="70" height="6" rx="3" fill="rgba(255,255,255,.18)"/></g>
+            <g class="an-float"><rect x="310" y="110" width="170" height="170" rx="16" fill="rgba(255,255,255,.06)" stroke="#FF4D00"/><rect x="326" y="126" width="138" height="88" rx="10" fill="rgba(255,77,0,.75)"/><rect x="326" y="230" width="110" height="6" rx="3" fill="rgba(255,255,255,.28)"/><rect x="326" y="246" width="70" height="6" rx="3" fill="rgba(255,255,255,.18)"/></g>
+            <g><rect x="510" y="110" width="170" height="170" rx="16" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.18)"/><rect x="526" y="126" width="138" height="88" rx="10" fill="rgba(255,255,255,.10)"/><rect x="526" y="230" width="110" height="6" rx="3" fill="rgba(255,255,255,.28)"/><rect x="526" y="246" width="70" height="6" rx="3" fill="rgba(255,255,255,.18)"/></g>
+            <g><rect x="110" y="310" width="170" height="170" rx="16" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.18)"/><rect x="126" y="326" width="138" height="88" rx="10" fill="rgba(255,255,255,.10)"/><rect x="126" y="430" width="110" height="6" rx="3" fill="rgba(255,255,255,.28)"/><rect x="126" y="446" width="70" height="6" rx="3" fill="rgba(255,255,255,.18)"/></g>
+            <g><rect x="310" y="310" width="170" height="170" rx="16" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.18)"/><rect x="326" y="326" width="138" height="88" rx="10" fill="rgba(255,255,255,.10)"/><rect x="326" y="430" width="110" height="6" rx="3" fill="rgba(255,255,255,.28)"/><rect x="326" y="446" width="70" height="6" rx="3" fill="rgba(255,255,255,.18)"/></g>
+            <g><rect x="510" y="310" width="170" height="170" rx="16" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.18)"/><rect x="526" y="326" width="138" height="88" rx="10" fill="rgba(255,255,255,.10)"/><rect x="526" y="430" width="110" height="6" rx="3" fill="rgba(255,255,255,.28)"/><rect x="526" y="446" width="70" height="6" rx="3" fill="rgba(255,255,255,.18)"/></g>
+          </svg>
+          <svg class="scene" data-scene="cs" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" hidden><rect width="800" height="600" fill="url(#sbg)"/><circle cx="620" cy="420" r="260" fill="url(#so)"/><circle cx="160" cy="140" r="260" fill="url(#sb)"/><rect width="800" height="600" fill="url(#sgrid)"/>
+            <g class="an-pop d1"><rect x="120" y="140" width="300" height="52" rx="18" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.18)"/><text x="140" y="172" class="t14">Czy ten model pasuje do auta?</text></g>
+            <g class="an-pop d2"><rect x="360" y="220" width="320" height="52" rx="18" fill="#FF4D00"/><text x="380" y="252" class="t14 k">Tak, pasuje do rocznika 2018-2023.</text></g>
+            <g class="an-pop d3"><rect x="140" y="300" width="240" height="52" rx="18" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.18)"/><text x="160" y="332" class="t14">A dostawa do piątku?</text></g>
+            <g class="an-pop d4"><rect x="380" y="380" width="300" height="52" rx="18" fill="#FF4D00"/><text x="400" y="412" class="t14 k">Wyślemy dziś, kurier w czwartek.</text></g>
+            <g class="an-type"><circle cx="160" cy="480" r="5" fill="#fff"/><circle cx="176" cy="480" r="5" fill="#fff"/><circle cx="192" cy="480" r="5" fill="#fff"/></g>
+          </svg>
+          <svg class="scene" data-scene="team" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" hidden><rect width="800" height="600" fill="url(#sbg)"/><circle cx="420" cy="480" r="260" fill="url(#so)"/><circle cx="650" cy="120" r="260" fill="url(#sb)"/><rect width="800" height="600" fill="url(#sgrid)"/>
+            <text x="100" y="120" class="t13 m">Do zrobienia</text><text x="310" y="120" class="t13 m">W toku</text><text x="520" y="120" class="t13 m">Gotowe</text>
+            <g fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.18)"><rect x="100" y="140" width="180" height="56" rx="12"/><rect x="100" y="210" width="180" height="56" rx="12"/><rect x="100" y="280" width="180" height="56" rx="12"/><rect x="310" y="140" width="180" height="56" rx="12"/><rect x="310" y="210" width="180" height="56" rx="12"/><rect x="520" y="140" width="180" height="56" rx="12"/><rect x="520" y="210" width="180" height="56" rx="12"/><rect x="520" y="280" width="180" height="56" rx="12"/></g>
+            <g fill="rgba(255,255,255,.28)"><rect x="114" y="160" width="120" height="6" rx="3"/><rect x="114" y="230" width="120" height="6" rx="3"/><rect x="114" y="300" width="120" height="6" rx="3"/><rect x="324" y="160" width="120" height="6" rx="3"/><rect x="324" y="230" width="120" height="6" rx="3"/><rect x="534" y="160" width="120" height="6" rx="3"/><rect x="534" y="230" width="120" height="6" rx="3"/><rect x="534" y="300" width="120" height="6" rx="3"/></g>
+            <g class="an-move"><rect x="310" y="400" width="180" height="56" rx="12" fill="#FF4D00"/><rect x="324" y="420" width="120" height="6" rx="3" fill="#0A0A0A"/><rect x="324" y="436" width="80" height="6" rx="3" fill="rgba(10,10,10,.5)"/></g>
+          </svg>
+          <div class="screen-cap glass"><b id="save-area">Sprzedaż</b><span id="save-hint">przykład: zamówienia z PDF</span></div>
+        </div>
+      </div>
+      <div class="save-list">
+        <div class="save-count"><b id="pain-cnt">0</b><span>/10<br>zaznaczone</span></div>
+        <ul class="pains" id="pains" aria-label="Procesy do audytu"></ul>
+        <a class="btn btn-primary" href="#audyt" style="margin-top:24px">Umówmy wstępny audyt</a>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="agent">
   <div class="wrap">
-    <div class="title"><h2>Z czego składa się <span>Twój agent.</span></h2><p>Sześć elementów na jednym przykładzie: zamówienie od hurtowni.</p></div>
-    <ol class="grid3" style="list-style:none;margin:0;padding:0">
-      <li class="mat card"><span class="num glass">1</span><h3>Wejście</h3><p>Mail, formularz, czat albo PDF od partnera.</p><p class="ex">Dystrybutor wysyła zamówienie w PDF.</p></li>
-      <li class="mat card"><span class="num glass">2</span><h3>Wiedza</h3><p>Twój katalog, cenniki, procedury i historia zamówień.</p><p class="ex">Agent sprawdza kody produktów i cennik partnera.</p></li>
-      <li class="mat card"><span class="num glass">3</span><h3>Reguły</h3><p>Model AI plus reguły ustalone z Tobą: progi, wyjątki, ton.</p><p class="ex">Jednego kodu brak, więc reguła każe zapytać handlowca.</p></li>
-      <li class="mat card"><span class="num glass">4</span><h3>Działanie</h3><p>Odpowiada, zapisuje zamówienia, aktualizuje systemy.</p><p class="ex">Reszta pozycji trafia do systemu, partner dostaje potwierdzenie.</p></li>
-      <li class="mat card"><span class="num glass">5</span><h3>Kontrola</h3><p>Akceptacja tam, gdzie chcesz, i pełny zapis działań.</p><p class="ex">Handlowiec jednym kliknięciem uzupełnia brakujący kod.</p></li>
-      <li class="mat card"><span class="num glass">6</span><h3>Pomiar</h3><p>Czas obsługi, błędy i sprawy przekazane ludziom.</p><p class="ex">Raport pokazuje czas obsługi przed i po wdrożeniu.</p></li>
-    </ol>
-    <details class="more center">
-      <summary>Przeczytaj cały przykład: hurtownia Nord <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary>
-      <div class="story mat">
-        <p><b>Wejście.</b> W poniedziałek o 7:40 hurtownia Nord wysyła na adres zamówień plik PDF z 14 pozycjami. Agent sam rozpoznaje, że to zamówienie, a nie zapytanie czy reklamacja, przypisuje je do partnera po adresie nadawcy i numerze klienta i zakłada sprawę w kolejce, zanim ktoś z zespołu otworzy pocztę.</p>
-        <p><b>Wiedza.</b> Agent porównuje każdą z 14 pozycji z katalogiem i cennikiem przypisanym do hurtowni Nord. Sprawdza kody EAN, warianty i aktualne stany w magazynie. Korzysta tylko z Waszych danych: katalogu, cenników i historii zamówień partnera, więc nie zgaduje i nie podsuwa produktów spoza oferty.</p>
-        <p><b>Reguły.</b> Trzynaście pozycji zgadza się z katalogiem, ale kod NRD-900 nie istnieje, a jedna ilość przekracza stan o 40 sztuk. Reguły ustalone z Tobą mówią jasno: brakujący kod i zbyt duża ilość nie przechodzą automatycznie. Agent przygotowuje zamiennik i oznacza zamówienie do decyzji handlowca.</p>
-        <p><b>Działanie.</b> Pozycje bez zastrzeżeń trafiają od razu do systemu z poprawnymi cenami i terminem realizacji. Partner dostaje mailowe potwierdzenie z listą przyjętych pozycji i informacją, że dwie czekają na decyzję. Trwa to kilka sekund, a w systemie widać, które dane wpisał agent, a które człowiek.</p>
-        <p><b>Kontrola.</b> Handlowiec dostaje powiadomienie z gotowym kontekstem: oryginalny PDF, dwie zaznaczone pozycje i propozycję zamiennika. Jednym kliknięciem akceptuje zamiennik i zmniejsza ilość do stanu. Każda akcja agenta i człowieka jest zapisana, więc łatwo odtworzyć, kto i kiedy podjął decyzję.</p>
-        <p><b>Pomiar.</b> Po miesiącu raport pokazuje, ile zamówień agent obsłużył sam, ile przekazał ludziom i dlaczego oraz jak skrócił się czas od maila do potwierdzenia. Na tej podstawie dopisujemy nowe reguły, np. zamiennik dla wycofanych kodów, i z każdym tygodniem mniej spraw trafia do zespołu.</p>
+    <div class="title"><h2>Z czego składa się <span>Twój agent.</span></h2></div>
+    <div class="agent">
+      <div class="ag-text" aria-live="polite">
+        <div class="ag-num" id="ag-num">01</div>
+        <h3 class="ag-title" id="ag-title">Wejście</h3>
+        <p class="ag-desc" id="ag-desc">Mail, formularz, czat albo PDF od partnera.</p>
+        <div class="ag-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="ag-ex mat">
+          <span class="lab">Przykład · zamówienie od hurtowni</span>
+          <p id="ag-ex">Dystrybutor wysyła zamówienie w PDF.</p>
+          <details class="more"><summary>Pełny opis kroku <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><p id="ag-long" class="ag-long"></p></details>
+        </div>
       </div>
-    </details>
+      <div class="orbit" role="group" aria-label="Elementy agenta">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width=".3"/><circle cx="50" cy="50" r="29" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width=".3" stroke-dasharray=".8 1.4"/><g id="ag-marker" style="transform-origin:50px 50px;transition:transform .8s cubic-bezier(.55,0,.25,1)"><circle cx="50" cy="9" r="3.4" fill="#FF4D00" fill-opacity=".25"/><circle cx="50" cy="9" r="1.4" fill="#FF4D00"/></g></svg>
+        <div class="hub glass"><b>AI</b><span>Twój agent</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="technologie">
   <div class="wrap">
     <div class="title"><h2>Łączymy narzędzia, <span>których już używasz.</span></h2></div>
-    <div class="grid4 tools">
-      <div class="mat card"><h3>Sklepy i marketplace’y</h3><div class="tags"><span><i class="lg"><img src="assets/logos/shopify.svg" alt="" width="16" height="16" loading="lazy"></i>Shopify</span><span><i class="lg"><img src="assets/logos/shoper.png" alt="" width="16" height="16" loading="lazy"></i>Shoper</span><span><i class="lg"><img src="assets/logos/idosell.png" alt="" width="16" height="16" loading="lazy"></i>IdoSell</span><span><i class="lg"><img src="assets/logos/woocommerce.svg" alt="" width="16" height="16" loading="lazy"></i>WooCommerce</span><span><i class="lg"><img src="assets/logos/allegro.svg" alt="" width="16" height="16" loading="lazy"></i>Allegro</span><span><i class="lg"><img src="assets/logos/amazon.svg" alt="" width="16" height="16" loading="lazy"></i>Amazon</span></div></div>
-      <div class="mat card"><h3>Sprzedaż, magazyn, finanse</h3><div class="tags"><span><i class="lg"><img src="assets/logos/baselinker.png" alt="" width="16" height="16" loading="lazy"></i>BaseLinker</span><span><i class="lg"><img src="assets/logos/subiekt.png" alt="" width="16" height="16" loading="lazy"></i>Subiekt</span><span><i class="lg"><img src="assets/logos/comarch.png" alt="" width="16" height="16" loading="lazy"></i>Comarch Optima</span><span><i class="lg"><img src="assets/logos/fakturownia.png" alt="" width="16" height="16" loading="lazy"></i>Fakturownia</span><span><i class="lg"><img src="assets/logos/inpost.png" alt="" width="16" height="16" loading="lazy"></i>InPost</span><span><i class="lg"><img src="assets/logos/gmail.svg" alt="" width="16" height="16" loading="lazy"></i>Gmail</span></div></div>
-      <div class="mat card"><h3>CRM i marketing</h3><div class="tags"><span><i class="lg"><img src="assets/logos/pipedrive.png" alt="" width="16" height="16" loading="lazy"></i>Pipedrive</span><span><i class="lg"><img src="assets/logos/hubspot.svg" alt="" width="16" height="16" loading="lazy"></i>HubSpot</span><span><i class="lg"><img src="assets/logos/klaviyo.png" alt="" width="16" height="16" loading="lazy"></i>Klaviyo</span><span><i class="lg"><img src="assets/logos/googleads.svg" alt="" width="16" height="16" loading="lazy"></i>Google Ads</span><span><i class="lg"><img src="assets/logos/meta.svg" alt="" width="16" height="16" loading="lazy"></i>Meta Ads</span><span><i class="lg"><img src="assets/logos/ga4.svg" alt="" width="16" height="16" loading="lazy"></i>GA4</span></div></div>
-      <div class="mat card"><h3>Automatyzacja i AI</h3><div class="tags"><span><i class="lg"><img src="assets/logos/n8n.svg" alt="" width="16" height="16" loading="lazy"></i>n8n</span><span><i class="lg"><img src="assets/logos/make.svg" alt="" width="16" height="16" loading="lazy"></i>Make</span><span><i class="lg"><img src="assets/logos/zapier.svg" alt="" width="16" height="16" loading="lazy"></i>Zapier</span><span><i class="lg"><img src="assets/logos/openai.svg" alt="" width="16" height="16" loading="lazy"></i>OpenAI</span><span><i class="lg"><img src="assets/logos/claude.svg" alt="" width="16" height="16" loading="lazy"></i>Claude</span><span><i class="lg"><img src="assets/logos/gemini.svg" alt="" width="16" height="16" loading="lazy"></i>Gemini</span></div></div>
+    <div class="techhub tools">
+      <svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 50L36.6 30M50 50L63.4 30M50 50L36.6 70M50 50L63.4 70" stroke="#FF4D00" stroke-opacity=".75" stroke-width="1.5" stroke-dasharray="5 7" fill="none" vector-effect="non-scaling-stroke" class="an-flow2"/><g fill="#FF4D00"><circle cx="36.6" cy="30" r=".7"/><circle cx="63.4" cy="30" r=".7"/><circle cx="36.6" cy="70" r=".7"/><circle cx="63.4" cy="70" r=".7"/></g></svg>
+      <div class="hub glass" aria-hidden="true"><b>AI</b><span>Twój agent</span></div>
+      <div class="mat card tools-card"><h3>Sklepy i marketplace’y</h3><div class="tags"><span><i class="lg"><img src="assets/logos/shopify.svg" alt="" width="16" height="16" loading="lazy"></i>Shopify</span><span><i class="lg"><img src="assets/logos/shoper.png" alt="" width="16" height="16" loading="lazy"></i>Shoper</span><span><i class="lg"><img src="assets/logos/idosell.png" alt="" width="16" height="16" loading="lazy"></i>IdoSell</span><span><i class="lg"><img src="assets/logos/woocommerce.svg" alt="" width="16" height="16" loading="lazy"></i>WooCommerce</span><span><i class="lg"><img src="assets/logos/allegro.svg" alt="" width="16" height="16" loading="lazy"></i>Allegro</span><span><i class="lg"><img src="assets/logos/amazon.svg" alt="" width="16" height="16" loading="lazy"></i>Amazon</span></div></div>
+      <div class="mat card tools-card"><h3>Sprzedaż, magazyn, finanse</h3><div class="tags"><span><i class="lg"><img src="assets/logos/baselinker.png" alt="" width="16" height="16" loading="lazy"></i>BaseLinker</span><span><i class="lg"><img src="assets/logos/subiekt.png" alt="" width="16" height="16" loading="lazy"></i>Subiekt</span><span><i class="lg"><img src="assets/logos/comarch.png" alt="" width="16" height="16" loading="lazy"></i>Comarch Optima</span><span><i class="lg"><img src="assets/logos/fakturownia.png" alt="" width="16" height="16" loading="lazy"></i>Fakturownia</span><span><i class="lg"><img src="assets/logos/inpost.png" alt="" width="16" height="16" loading="lazy"></i>InPost</span><span><i class="lg"><img src="assets/logos/gmail.svg" alt="" width="16" height="16" loading="lazy"></i>Gmail</span></div></div>
+      <div class="mat card tools-card"><h3>CRM i marketing</h3><div class="tags"><span><i class="lg"><img src="assets/logos/pipedrive.png" alt="" width="16" height="16" loading="lazy"></i>Pipedrive</span><span><i class="lg"><img src="assets/logos/hubspot.svg" alt="" width="16" height="16" loading="lazy"></i>HubSpot</span><span><i class="lg"><img src="assets/logos/klaviyo.png" alt="" width="16" height="16" loading="lazy"></i>Klaviyo</span><span><i class="lg"><img src="assets/logos/googleads.svg" alt="" width="16" height="16" loading="lazy"></i>Google Ads</span><span><i class="lg"><img src="assets/logos/meta.svg" alt="" width="16" height="16" loading="lazy"></i>Meta Ads</span><span><i class="lg"><img src="assets/logos/ga4.svg" alt="" width="16" height="16" loading="lazy"></i>GA4</span></div></div>
+      <div class="mat card tools-card"><h3>Automatyzacja i AI</h3><div class="tags"><span><i class="lg"><img src="assets/logos/n8n.svg" alt="" width="16" height="16" loading="lazy"></i>n8n</span><span><i class="lg"><img src="assets/logos/make.svg" alt="" width="16" height="16" loading="lazy"></i>Make</span><span><i class="lg"><img src="assets/logos/zapier.svg" alt="" width="16" height="16" loading="lazy"></i>Zapier</span><span><i class="lg"><img src="assets/logos/openai.svg" alt="" width="16" height="16" loading="lazy"></i>OpenAI</span><span><i class="lg"><img src="assets/logos/claude.svg" alt="" width="16" height="16" loading="lazy"></i>Claude</span><span><i class="lg"><img src="assets/logos/gemini.svg" alt="" width="16" height="16" loading="lazy"></i>Gemini</span></div></div>
     </div>
   </div>
 </section>
@@ -458,34 +660,60 @@ footer{padding:64px 0 40px}
 <section id="etapy">
   <div class="wrap">
     <div class="title"><h2>Od rozmowy <span>do działającego procesu.</span></h2></div>
-    <ol class="grid4 steps" style="list-style:none;margin:0;padding:0">
-      <li class="mat card"><div class="t">30 minut</div><h3>Rozmowa</h3><p>Wybieramy pierwszy proces do automatyzacji.</p><p class="get">Dostajesz mapę procesów i priorytety</p></li>
-      <li class="mat card"><div class="t">1-2 tygodnie</div><h3>Przegląd procesu</h3><p>Rozpisujemy go krok po kroku, razem z wyjątkami.</p><p class="get">Dostajesz stałą wycenę i miernik efektu</p></li>
-      <li class="mat card"><div class="t">2-6 tygodni</div><h3>Wdrożenie</h3><p>Uruchamiamy automatyzację na Twoich danych.</p><p class="get">Dostajesz działający proces</p></li>
-      <li class="mat card"><div class="t">Stale</div><h3>Opieka i pomiar</h3><p>Mierzymy efekt i rozwijamy kolejne procesy.</p><p class="get">Dostajesz comiesięczny raport efektu</p></li>
-    </ol>
+    <div class="acc" id="acc">
+      <div class="panel mat" data-i="0" aria-expanded="true">
+        <button class="p-head" type="button" aria-label="Etap 1: Rozmowa"><span class="p-n">01</span><span class="p-v"><b>Rozmowa</b><small>30 minut</small></span></button>
+        <div class="p-body"><div class="screen sm" aria-hidden="true"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><rect width="800" height="600" fill="url(#sbg)"/><circle cx="620" cy="120" r="260" fill="url(#so)"/><circle cx="120" cy="520" r="260" fill="url(#sb)"/><rect width="800" height="600" fill="url(#sgrid)"/><rect x="90" y="110" width="300" height="220" rx="18" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.18)"/><circle cx="240" cy="200" r="44" fill="rgba(255,255,255,.14)"/><rect x="170" y="260" width="140" height="70" rx="35" fill="rgba(255,255,255,.10)"/><rect x="410" y="110" width="300" height="220" rx="18" fill="rgba(255,255,255,.06)" stroke="rgba(255,77,0,.6)"/><circle cx="560" cy="200" r="44" fill="rgba(255,77,0,.5)"/><rect x="490" y="260" width="140" height="70" rx="35" fill="rgba(255,77,0,.25)"/><g fill="#FF4D00"><rect x="260" y="415" width="6" height="10" rx="3" class="an-eq d1"/><rect x="274" y="408" width="6" height="24" rx="3" class="an-eq d2"/><rect x="288" y="400" width="6" height="40" rx="3" class="an-eq d3"/><rect x="302" y="411" width="6" height="18" rx="3" class="an-eq d4"/><rect x="316" y="394" width="6" height="52" rx="3" class="an-eq d1"/><rect x="330" y="405" width="6" height="30" rx="3" class="an-eq d2"/><rect x="344" y="413" width="6" height="14" rx="3" class="an-eq d3"/><rect x="358" y="398" width="6" height="44" rx="3" class="an-eq d4"/><rect x="372" y="409" width="6" height="22" rx="3" class="an-eq d1"/><rect x="386" y="402" width="6" height="36" rx="3" class="an-eq d2"/><rect x="400" y="414" width="6" height="12" rx="3" class="an-eq d3"/><rect x="414" y="406" width="6" height="28" rx="3" class="an-eq d4"/><rect x="428" y="397" width="6" height="46" rx="3" class="an-eq d1"/><rect x="442" y="410" width="6" height="20" rx="3" class="an-eq d2"/><rect x="456" y="415" width="6" height="10" rx="3" class="an-eq d3"/><rect x="470" y="404" width="6" height="32" rx="3" class="an-eq d4"/><rect x="484" y="411" width="6" height="18" rx="3" class="an-eq d1"/></g></svg></div>
+          <div class="p-info"><span class="p-k">Etap 01 · 30 minut</span><h3>Rozmowa</h3><p>Wybieramy pierwszy proces do automatyzacji.</p><span class="p-get glass">Dostajesz: mapę procesów i priorytety</span></div></div>
+      </div>
+      <div class="panel mat" data-i="1" aria-expanded="false">
+        <button class="p-head" type="button" aria-label="Etap 2: Przegląd procesu"><span class="p-n">02</span><span class="p-v"><b>Przegląd procesu</b><small>1-2 tygodnie</small></span></button>
+        <div class="p-body"><div class="screen sm" aria-hidden="true"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><rect width="800" height="600" fill="url(#sbg)"/><circle cx="620" cy="120" r="260" fill="url(#so)"/><circle cx="120" cy="520" r="260" fill="url(#sb)"/><rect width="800" height="600" fill="url(#sgrid)"/><path d="M270 190H330M490 190H550M630 220V330M610 220L410 330" stroke="#fff" stroke-opacity=".4" stroke-dasharray="5 6" class="an-flow" fill="none"/><rect x="110" y="160" width="160" height="60" rx="14" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.25)"/><text x="190" y="196" class="t15 c">Zamówienie</text><rect x="330" y="160" width="160" height="60" rx="14" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.25)"/><text x="410" y="196" class="t15 c">Odczyt</text><rect x="550" y="160" width="160" height="60" rx="14" fill="#FF4D00"/><text x="630" y="196" class="t15 c k">Decyzja</text><rect x="330" y="330" width="160" height="60" rx="14" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.25)"/><text x="410" y="366" class="t15 c">System</text><rect x="550" y="330" width="160" height="60" rx="14" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.25)"/><text x="630" y="366" class="t15 c">Człowiek</text></svg></div>
+          <div class="p-info"><span class="p-k">Etap 02 · 1-2 tygodnie</span><h3>Przegląd procesu</h3><p>Rozpisujemy go krok po kroku, razem z wyjątkami.</p><span class="p-get glass">Dostajesz: stałą wycenę i miernik efektu</span></div></div>
+      </div>
+      <div class="panel mat" data-i="2" aria-expanded="false">
+        <button class="p-head" type="button" aria-label="Etap 3: Wdrożenie"><span class="p-n">03</span><span class="p-v"><b>Wdrożenie</b><small>2-6 tygodni</small></span></button>
+        <div class="p-body"><div class="screen sm" aria-hidden="true"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><rect width="800" height="600" fill="url(#sbg)"/><circle cx="620" cy="120" r="260" fill="url(#so)"/><circle cx="120" cy="520" r="260" fill="url(#sb)"/><rect width="800" height="600" fill="url(#sgrid)"/><g fill="rgba(255,255,255,.22)"><rect x="90" y="130" width="180" height="8" rx="4"/><rect x="90" y="156" width="240" height="8" rx="4"/><rect x="90" y="208" width="300" height="8" rx="4"/><rect x="90" y="234" width="200" height="8" rx="4"/><rect x="90" y="260" width="160" height="8" rx="4"/><rect x="90" y="312" width="140" height="8" rx="4"/><rect x="90" y="338" width="220" height="8" rx="4"/><rect x="90" y="364" width="180" height="8" rx="4"/></g><g fill="rgba(255,77,0,.75)"><rect x="90" y="182" width="120" height="8" rx="4"/><rect x="90" y="286" width="260" height="8" rx="4"/></g><g class="an-spin" style="transform-origin:590px 280px"><circle cx="590" cy="280" r="110" fill="none" stroke="#FF4D00" stroke-width="3" stroke-dasharray="40 30" stroke-linecap="round"/></g><circle cx="590" cy="280" r="70" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.25)"/><text x="590" y="292" class="t34 c">AI</text></svg></div>
+          <div class="p-info"><span class="p-k">Etap 03 · 2-6 tygodni</span><h3>Wdrożenie</h3><p>Uruchamiamy automatyzację na Twoich danych.</p><span class="p-get glass">Dostajesz: działający proces</span></div></div>
+      </div>
+      <div class="panel mat" data-i="3" aria-expanded="false">
+        <button class="p-head" type="button" aria-label="Etap 4: Opieka i pomiar"><span class="p-n">04</span><span class="p-v"><b>Opieka i pomiar</b><small>stale</small></span></button>
+        <div class="p-body"><div class="screen sm" aria-hidden="true"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><rect width="800" height="600" fill="url(#sbg)"/><circle cx="680" cy="120" r="260" fill="url(#so)"/><circle cx="160" cy="480" r="260" fill="url(#sb)"/><rect width="800" height="600" fill="url(#sgrid)"/><rect x="110" y="370" width="38" height="90" rx="6" fill="rgba(255,255,255,0.10)"/><rect x="170" y="340" width="38" height="120" rx="6" fill="rgba(255,255,255,0.12)"/><rect x="230" y="350" width="38" height="110" rx="6" fill="rgba(255,255,255,0.14)"/><rect x="290" y="310" width="38" height="150" rx="6" fill="rgba(255,255,255,0.16)"/><rect x="350" y="290" width="38" height="170" rx="6" fill="rgba(255,255,255,0.18)"/><rect x="410" y="250" width="38" height="210" rx="6" fill="rgba(255,255,255,0.20)"/><rect x="470" y="220" width="38" height="240" rx="6" fill="rgba(255,255,255,0.22)"/><rect x="530" y="180" width="38" height="280" rx="6" fill="rgba(255,255,255,0.24)"/><rect x="590" y="140" width="38" height="320" rx="6" fill="rgba(255,255,255,0.26)"/><rect x="650" y="110" width="38" height="350" rx="6" fill="rgba(255,255,255,0.28)"/><path d="M130 380 C200 370 260 330 330 300 S470 220 530 190 S640 130 700 100" fill="none" stroke="#FF4D00" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="900" class="an-draw"/><circle cx="700" cy="100" r="9" fill="#FF4D00" class="an-pop"/><path d="M100 460H740" stroke="rgba(255,255,255,.3)"/></svg></div>
+          <div class="p-info"><span class="p-k">Etap 04 · stale</span><h3>Opieka i pomiar</h3><p>Mierzymy efekt i rozwijamy kolejne procesy.</p><span class="p-get glass">Dostajesz: comiesięczny raport efektu</span></div></div>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="bezpieczenstwo">
   <div class="wrap">
-    <div class="title"><h2>Bezpieczeństwo w standardzie <span>każdego wdrożenia.</span></h2><p>Pełne bezpieczeństwo i anonimizacja Twoich danych. RODO, AI Act i ustawa o systemach AI.</p></div>
-    <div class="pseudo">
-      <div class="mat card"><span class="lbl">Wiadomość klienta</span><p>Dzień dobry, tu <span class="pii">Anna Nowak</span> (<span class="pii">anna.nowak@poczta.pl</span>, <span class="pii">601 234 567</span>). Zamówienie 4812 przyszło uszkodzone. Co dalej?</p><p class="note">Prawdziwe dane zostają w Twoich systemach.</p></div>
-      <div class="arrow" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="mat card"><span class="lbl">Co widzi model AI</span><p>Dzień dobry, tu <span class="tok">[OSOBA_1]</span> (<span class="tok">[EMAIL_1]</span>, <span class="tok">[TEL_1]</span>). Zamówienie 4812 przyszło uszkodzone. Co dalej?</p><p class="note">Dostawca AI nie poznaje tożsamości klienta. Dane wracają na miejsce tuż przed wysłaniem odpowiedzi.</p></div>
+    <div class="title"><h2>Bezpieczeństwo w standardzie <span>każdego wdrożenia.</span></h2></div>
+    <div class="laws"><span class="glass">RODO</span><span class="glass">AI Act</span><span class="glass">Ustawa o systemach AI</span></div>
+    <div class="sec">
+      <div class="pz mat" aria-live="polite">
+        <div class="pz-tabs" role="tablist" aria-label="Jak chronimy dane klientów">
+          <button role="tab" aria-selected="true"><small>01</small>Wiadomość klienta</button><button role="tab" aria-selected="false"><small>02</small>Pseudonimizacja</button><button role="tab" aria-selected="false"><small>03</small>Model AI</button><button role="tab" aria-selected="false"><small>04</small>Odpowiedź</button>
+        </div>
+        <div class="pz-bar"><i id="pz-bar"></i></div>
+        <div class="pz-stage">
+          <div class="pz-step"><div class="bubble">Dzień dobry, tu <span class="pii">Anna Nowak</span> (<span class="pii">anna.nowak@poczta.pl</span>, <span class="pii">601 234 567</span>). Zamówienie 4812 przyszło uszkodzone. Co dalej?</div><p class="pz-cap">Prawdziwe dane zostają w Twoich systemach.</p></div>
+          <div class="pz-step" hidden><div class="bubble">Dzień dobry, tu <span class="tok">[OSOBA_1]</span> (<span class="tok">[EMAIL_1]</span>, <span class="tok">[TEL_1]</span>). Zamówienie 4812 przyszło uszkodzone. Co dalej?</div><p class="pz-cap">Dane osobowe zamieniamy na znaczniki.</p></div>
+          <div class="pz-step" hidden><div class="bubble ai"><span class="lab">Model widzi tylko</span><span class="tok">[OSOBA_1]</span> · zamówienie 4812 · uszkodzenie. Przygotowuje odpowiedź ze znacznikami.</div><p class="pz-cap">Dostawca AI nie poznaje tożsamości klienta.</p></div>
+          <div class="pz-step" hidden><div class="bubble out">Pani <span class="pii">Anno</span>, przepraszamy za uszkodzoną przesyłkę. Kurier odbierze paczkę jutro, a nowy produkt wyślemy dziś.</div><p class="pz-cap">Dane wracają na miejsce tuż przed wysłaniem.</p></div>
+        </div>
+      </div>
+      <div class="measures2 mat">
+        <details><summary><span>Umowa powierzenia w standardzie</span><em>RODO art. 28</em><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Każde wdrożenie zaczynamy od umowy powierzenia przetwarzania danych. W załączniku lista wszystkich narzędzi, które dotykają Twoich danych.</p></details>
+        <details><summary><span>Pseudonimizacja przed AI</span><em>RODO art. 32</em><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Imiona, e-maile i telefony zamieniamy na znaczniki, zanim treść trafi do modelu. Po odpowiedzi dane wracają na swoje miejsce.</p></details>
+        <details><summary><span>Dane w UE albo legalny transfer</span><em>RODO art. 44-49</em><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Gdy to możliwe, dane zostają w UE. Gdy model działa w USA, transfer opieramy na Data Privacy Framework i klauzulach SCC.</p></details>
+        <details><summary><span>Tylko API i konta firmowe</span><em>Umowy DPA</em><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Żadnych prywatnych czatów. Modele podpinamy przez API z podpisaną umową DPA u dostawcy.</p></details>
+        <details><summary><span>Logi kasują się same</span><em>Minimalizacja</em><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Historia wykonań automatycznie znika po ustalonym czasie, np. 7-30 dniach. Nie powstaje druga, zapomniana baza danych.</p></details>
+        <details><summary><span>Testy na danych fikcyjnych</span><em>RODO art. 25</em><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Agenta sprawdzamy na wygenerowanych danych testowych. Prawdziwa baza klientów nigdy nie służy do testów.</p></details>
+        <details><summary><span>Dostępy pod kontrolą</span><em>RODO art. 32</em><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Osobny projekt dla każdego klienta, logowanie dwuskładnikowe, minimalne uprawnienia. Po projekcie oddajemy dostępy i potwierdzamy to na piśmie.</p></details>
+        <details><summary><span>Chatbot mówi, że jest AI</span><em>AI Act art. 50</em><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Każdy asystent jasno informuje rozmówcę, że rozmawia ze sztuczną inteligencją.</p></details>
+        <p class="small-note">Wzór umowy powierzenia dostajesz razem z wyceną.</p>
+      </div>
     </div>
-    <div class="measures">
-      <div class="mat card"><h3>Umowa powierzenia w standardzie</h3><p>Każde wdrożenie zaczynamy od umowy powierzenia. W załączniku lista wszystkich narzędzi, które dotykają Twoich danych.</p><em>RODO art. 28</em></div>
-      <div class="mat card"><h3>Pseudonimizacja przed AI</h3><p>Imiona, e-maile i telefony zamieniamy na znaczniki, zanim treść trafi do modelu.</p><em>RODO art. 32</em></div>
-      <div class="mat card"><h3>Dane w UE albo legalny transfer</h3><p>Gdy model działa w USA, transfer opieramy na Data Privacy Framework i klauzulach SCC.</p><em>RODO art. 44-49</em></div>
-      <div class="mat card"><h3>Tylko API i konta firmowe</h3><p>Żadnych prywatnych czatów. Modele przez API z umową DPA u dostawcy.</p><em>Umowy DPA dostawców</em></div>
-      <div class="mat card"><h3>Logi kasują się same</h3><p>Historia wykonań znika po ustalonym czasie, np. 7-30 dniach.</p><em>Zasada minimalizacji</em></div>
-      <div class="mat card"><h3>Testy na danych fikcyjnych</h3><p>Prawdziwa baza klientów nigdy nie służy do testów.</p><em>RODO art. 25</em></div>
-      <div class="mat card"><h3>Dostępy pod kontrolą</h3><p>Osobny projekt, logowanie dwuskładnikowe, minimalne uprawnienia. Po projekcie oddajemy dostępy.</p><em>RODO art. 32</em></div>
-      <div class="mat card"><h3>Chatbot mówi, że jest AI</h3><p>Każdy asystent jasno informuje, że rozmówca rozmawia ze sztuczną inteligencją.</p><em>AI Act art. 50</em></div>
-    </div>
-    <p class="center" style="color:var(--text2);font-size:15px">Wzór umowy powierzenia dostajesz razem z wyceną.</p>
   </div>
 </section>
 
@@ -497,19 +725,20 @@ footer{padding:64px 0 40px}
       <div class="glass"><b>0 zł</b><span>bez zobowiązań</span></div>
       <div class="glass"><b>48 h</b><span>raport z wyceną</span></div>
     </div>
+    <div class="ruler-wrap mat">
+      <div class="ruler-head"><b>Co się dzieje w tych 30 minutach</b><span>Kliknij fragment rozmowy</span></div>
+      <div class="ruler" role="tablist" aria-label="Etapy rozmowy"><button class="seg-b" role="tab" type="button" style="flex:3 1 0"><small>0-3 min</small>Poznajemy firmę</button><button class="seg-b" role="tab" type="button" style="flex:7 1 0"><small>3-10 min</small>Gdzie ucieka czas</button><button class="seg-b" role="tab" type="button" style="flex:8 1 0"><small>10-18 min</small>Systemy i dane</button><button class="seg-b" role="tab" type="button" style="flex:6 1 0"><small>18-24 min</small>Pokaz na żywo</button><button class="seg-b" role="tab" type="button" style="flex:6 1 0"><small>24-30 min</small>3 procesy na start</button></div>
+      <div class="ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30 min</span></div>
+      <div class="stage" id="stage"></div>
+    </div>
     <div class="audit">
-      <div class="mat agenda">
-        <details><summary><span class="min">0-3 min</span><span class="ttl">Poznajemy firmę<span class="res">Wiemy, jak działa Twoja firma.</span></span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><ul><li>Co sprzedajecie i w jakich kanałach</li><li>Jak duży jest zespół i kto za co odpowiada</li><li>Co dziś najbardziej Was spowalnia</li></ul></details>
-        <details><summary><span class="min">3-10 min</span><span class="ttl">Gdzie ucieka czas<span class="res">Lista 5-8 procesów z czasem pracy.</span></span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><ul><li>Zadania zaznaczone przez Ciebie na stronie</li><li>Ile godzin tygodniowo zajmuje każde z nich</li><li>Gdzie są błędy, opóźnienia i wyjątki</li></ul></details>
-        <details><summary><span class="min">10-18 min</span><span class="ttl">Systemy i dane<span class="res">Wiemy, które procesy są technicznie gotowe.</span></span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><ul><li>Sklep, ERP, poczta, CRM i arkusze</li><li>Gdzie są dane i kto ma do nich dostęp</li><li>Co da się połączyć od razu, a co wymaga pracy</li></ul></details>
-        <details><summary><span class="min">18-24 min</span><span class="ttl">Pokaz na żywo<span class="res">Widzisz, jak to wygląda w praktyce.</span></span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><ul><li>Bierzemy jedno Twoje zadanie, np. zamówienie albo pytanie klienta</li><li>Pokazujemy, jak AI je wykonuje krok po kroku</li><li>Wskazujemy, gdzie zostaje decyzja człowieka</li></ul></details>
-        <details><summary><span class="min">24-30 min</span><span class="ttl">3 procesy na start<span class="res">Raport z wyceną dostajesz w 48 godzin.</span></span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><ul><li>Wstępnie wskazujemy 3 procesy na pierwszy miesiąc</li><li>Mówimy wprost, czego nie warto automatyzować</li><li>Ustalamy, co znajdzie się w raporcie</li></ul></details>
-        <div class="yn">
+      <div class="audit-left">
+        <div class="after48 glass"><b>+48 h</b><span>Raport: mapa procesów, priorytety, wycena i plan na 30 dni.</span></div>
+        <div class="mat yn" style="padding:22px 24px">
           <div><b>Na audycie będzie</b><ul><li>Pytania o Twoje procesy i systemy</li><li>Pokaz na żywo jednego zadania</li><li>Szczerze: czego nie automatyzować</li></ul></div>
           <div><b>Nie będzie</b><ul><li>Prezentacji na 20 slajdów</li><li>Naciskania na decyzję</li><li>Serii telefonów po spotkaniu</li></ul></div>
         </div>
       </div>
-
       <div class="book mat" id="start">
         <div id="bk1">
           <h3>Zacznijmy od 30 minut.</h3>
@@ -577,12 +806,12 @@ footer{padding:64px 0 40px}
   <div class="wrap">
     <div class="title"><h2>Jaką firmą chcesz być <span>za miesiąc?</span></h2><p>Zacznijmy od 30 minut. Bezpłatnie, online, z raportem i wyceną w 48 godzin.</p></div>
     <a class="btn btn-primary" href="#start">Umówmy wstępny audyt <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <div class="news mat">
+    <div class="news2 mat"><div>
       <h3>Newsletter „AI Automation”</h3>
       <p style="color:var(--text2);font-size:15px">Przyślemy Ci listę kontrolną „10 procesów do sprawdzenia”: od jakich obszarów w firmie możesz zacząć automatyzację.</p>
       <form id="nl" novalidate><div class="field"><label class="sr" for="nl-mail">E-mail firmowy</label><input id="nl-mail" type="email" autocomplete="email" placeholder="E-mail firmowy"></div><button class="btn btn-primary" type="submit">Wyślij mi listę</button></form>
       <p class="legal" id="nl-msg" aria-live="polite">Zgadzam się na newsletter 7N Digital Marketing. Wypiszesz się jednym kliknięciem.</p>
-    </div>
+    </div><div class="paper" aria-hidden="true"><small>LISTA KONTROLNA · PDF · AUTOMATYZACJA-AI</small><b>10 procesów do sprawdzenia</b><ul><li class="on"><i></i>01<span style="max-width:90%"></span></li><li class=""><i></i>02<span style="max-width:70%"></span></li><li class="on"><i></i>03<span style="max-width:85%"></span></li><li class="on"><i></i>04<span style="max-width:60%"></span></li><li class=""><i></i>05<span style="max-width:80%"></span></li><li class="on"><i></i>06<span style="max-width:75%"></span></li><li class=""><i></i>07<span style="max-width:65%"></span></li></ul></div></div>
   </div>
 </section>
 
@@ -611,6 +840,108 @@ footer{padding:64px 0 40px}
   </div>
 </footer>
 
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Oszczędności: scena zależna od obszaru */
+  var HINT = { sales: ['Sprzedaż', 'zamówienia z PDF trafiają do systemu'], mkt: ['Marketing', 'opisy i grafiki z jednej karty produktu'], cs: ['Obsługa klienta', 'asystent odpowiada klientom'], team: ['Praca zespołowa', 'zadania same trafiają na tablicę'] };
+  window.setScene = function (a) {
+    document.querySelectorAll('.save-vis .scene').forEach(function (s) { s.toggleAttribute('hidden', s.dataset.scene !== a); });
+    $('#save-area').textContent = HINT[a][0]; $('#save-hint').textContent = HINT[a][1];
+  };
+
+  /* Agent: orbita */
+  var AG = [
+    ['Wejście', 'Mail, formularz, czat albo PDF od partnera.', 'Dystrybutor wysyła zamówienie w PDF.', '<path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6H3v-6z"/>'],
+    ['Wiedza', 'Twój katalog, cenniki, procedury i historia zamówień.', 'Agent sprawdza kody produktów i cennik partnera.', '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>'],
+    ['Reguły', 'Model AI plus reguły ustalone z Tobą: progi, wyjątki, ton.', 'Jednego kodu brak, więc reguła każe zapytać handlowca.', '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'],
+    ['Działanie', 'Odpowiada, zapisuje zamówienia, aktualizuje systemy.', 'Reszta pozycji trafia do systemu, partner dostaje potwierdzenie.', '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'],
+    ['Kontrola', 'Akceptacja tam, gdzie chcesz, i pełny zapis działań.', 'Handlowiec jednym kliknięciem uzupełnia brakujący kod.', '<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>'],
+    ['Pomiar', 'Czas obsługi, błędy i sprawy przekazane ludziom.', 'Raport pokazuje czas obsługi przed i po wdrożeniu.', '<path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/>']
+  ];
+  var AGX = [
+    'W poniedziałek o 7:40 hurtownia Nord wysyła na adres zamówień plik PDF z 14 pozycjami. Agent sam rozpoznaje, że to zamówienie, a nie zapytanie czy reklamacja, przypisuje je do partnera po adresie nadawcy i numerze klienta i zakłada sprawę w kolejce, zanim ktoś z zespołu otworzy pocztę.',
+    'Agent porównuje każdą z 14 pozycji z katalogiem i cennikiem przypisanym do hurtowni Nord. Sprawdza kody EAN, warianty i aktualne stany w magazynie. Korzysta tylko z Waszych danych: katalogu, cenników i historii zamówień partnera, więc nie zgaduje i nie podsuwa produktów spoza oferty.',
+    'Trzynaście pozycji zgadza się z katalogiem, ale kod NRD-900 nie istnieje, a jedna ilość przekracza stan o 40 sztuk. Reguły ustalone z Tobą mówią jasno: brakujący kod i zbyt duża ilość nie przechodzą automatycznie. Agent przygotowuje zamiennik i oznacza zamówienie do decyzji handlowca.',
+    'Pozycje bez zastrzeżeń trafiają od razu do systemu z poprawnymi cenami i terminem realizacji. Partner dostaje mailowe potwierdzenie z listą przyjętych pozycji i informacją, że dwie czekają na decyzję. Trwa to kilka sekund, a w systemie widać, które dane wpisał agent, a które człowiek.',
+    'Handlowiec dostaje powiadomienie z gotowym kontekstem: oryginalny PDF, dwie zaznaczone pozycje i propozycję zamiennika. Jednym kliknięciem akceptuje zamiennik i zmniejsza ilość do stanu. Każda akcja agenta i człowieka jest zapisana, więc łatwo odtworzyć, kto i kiedy podjął decyzję.',
+    'Po miesiącu raport pokazuje, ile zamówień agent obsłużył sam, ile przekazał ludziom i dlaczego oraz jak skrócił się czas od maila do potwierdzenia. Na tej podstawie dopisujemy nowe reguły, np. zamiennik dla wycofanych kodów, i z każdym tygodniem mniej spraw trafia do zespołu.'
+  ];
+  var POS = [[50, 9], [85.5, 29.5], [85.5, 70.5], [50, 91], [14.5, 70.5], [14.5, 29.5]];
+  var orbit = $('.orbit'), ag = 0, agStep = 0, agStopped = false, agHover = false;
+  var sats = AG.map(function (a, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'sat';
+    b.style.left = POS[i][0] + '%'; b.style.top = POS[i][1] + '%';
+    b.innerHTML = '<span class="ic glass"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + a[3] + '</svg></span><span>' + String(i + 1).padStart(2, '0') + ' ' + a[0] + '</span>';
+    b.addEventListener('click', function () { agStopped = true; agGo(i); });
+    orbit.appendChild(b);
+    return b;
+  });
+  function restart(el) { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
+  function agGo(i) {
+    agStep += ((i - ag) + 6) % 6; ag = i;
+    $('#ag-marker').style.transform = 'rotate(' + agStep * 60 + 'deg)';
+    sats.forEach(function (s, k) { s.setAttribute('aria-pressed', k === i); });
+    document.querySelectorAll('.ag-dots i').forEach(function (d, k) { d.classList.toggle('on', k === i); });
+    $('#ag-num').textContent = String(i + 1).padStart(2, '0');
+    $('#ag-title').textContent = AG[i][0];
+    $('#ag-desc').textContent = AG[i][1];
+    $('#ag-ex').textContent = AG[i][2];
+    $('#ag-long').textContent = AGX[i];
+    ['#ag-num', '#ag-title', '#ag-desc', '#ag-ex'].forEach(function (s) { restart($(s)); });
+  }
+  agGo(0);
+  $('.agent').addEventListener('mouseenter', function () { agHover = true; });
+  $('.agent').addEventListener('mouseleave', function () { agHover = false; });
+  if (!reduce) setInterval(function () { if (!agStopped && !agHover && !document.hidden) agGo((ag + 1) % 6); }, 4200);
+
+  /* Etapy: akordeon */
+  var panels = [].slice.call(document.querySelectorAll('#acc .panel'));
+  panels.forEach(function (p) {
+    p.querySelector('.p-head').addEventListener('click', function () {
+      panels.forEach(function (x) { x.setAttribute('aria-expanded', x === p); });
+    });
+  });
+
+  /* Bezpieczeństwo: kroki pseudonimizacji */
+  var pzTabs = [].slice.call(document.querySelectorAll('.pz-tabs button')), pzSteps = [].slice.call(document.querySelectorAll('.pz-step'));
+  var pz = 0, pzStopped = false, pzT;
+  function pzGo(i, auto) {
+    pz = i;
+    pzTabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i); });
+    pzSteps.forEach(function (s, k) { s.hidden = k !== i; });
+    var bar = $('#pz-bar'); bar.classList.remove('run'); void bar.offsetWidth;
+    clearTimeout(pzT);
+    if (auto && !pzStopped && !reduce) { bar.classList.add('run'); pzT = setTimeout(function () { pzGo((pz + 1) % 4, true); }, 3200); }
+    else bar.style.width = ((i + 1) * 25) + '%';
+  }
+  pzTabs.forEach(function (t, i) { t.addEventListener('click', function () { pzStopped = true; $('#pz-bar').style.width = ''; pzGo(i, false); $('#pz-bar').style.width = ((i + 1) * 25) + '%'; }); });
+  var pzStarted = false;
+  new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !pzStarted) { pzStarted = true; pzGo(0, true); } }); }, { threshold: .4 }).observe($('.pz'));
+  pzGo(0, false); $('#pz-bar').style.width = '25%';
+
+  /* Audyt: linijka 30 minut */
+  var MIN = [
+    ['0-3', 'Poznajemy firmę', 3, ['Co sprzedajecie i w jakich kanałach', 'Jak duży jest zespół i kto za co odpowiada', 'Co dziś najbardziej Was spowalnia'], 'Wiemy, jak działa Twoja firma.'],
+    ['3-10', 'Gdzie ucieka czas', 7, ['Zadania zaznaczone przez Ciebie na stronie', 'Ile godzin tygodniowo zajmuje każde z nich', 'Gdzie są błędy, opóźnienia i wyjątki'], 'Lista 5-8 procesów z czasem pracy.'],
+    ['10-18', 'Systemy i dane', 8, ['Sklep, ERP, poczta, CRM i arkusze', 'Gdzie są dane i kto ma do nich dostęp', 'Co da się połączyć od razu, a co wymaga pracy'], 'Wiemy, które procesy są technicznie gotowe.'],
+    ['18-24', 'Pokaz na żywo', 6, ['Bierzemy jedno Twoje zadanie, np. zamówienie albo pytanie klienta', 'Pokazujemy, jak AI je wykonuje krok po kroku', 'Wskazujemy, gdzie zostaje decyzja człowieka'], 'Widzisz, jak to wygląda w praktyce.'],
+    ['24-30', '3 procesy na start', 6, ['Wstępnie wskazujemy 3 procesy na pierwszy miesiąc', 'Mówimy wprost, czego nie warto automatyzować', 'Ustalamy, co znajdzie się w raporcie'], 'Raport z wyceną dostajesz w 48 godzin.']
+  ];
+  var segs = [].slice.call(document.querySelectorAll('.seg-b'));
+  function stage(i) {
+    segs.forEach(function (s, k) { s.setAttribute('aria-selected', k === i); });
+    var m = MIN[i];
+    $('#stage').innerHTML = '<div class="big">' + m[0] + '<small>min · etap ' + (i + 1) + ' z 5</small></div><div><h4>' + m[1] + '</h4><ol>' + m[3].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol></div><div class="res glass"><b>Wynik etapu</b>' + m[4] + '</div>';
+    restart($('#stage'));
+  }
+  segs.forEach(function (s, i) { s.addEventListener('click', function () { stage(i); }); });
+  stage(0);
+})();
+</script>
 <script>
 (function () {
   var $ = function (s) { return document.querySelector(s); };
@@ -649,7 +980,7 @@ footer{padding:64px 0 40px}
   function syncSel() {
     var n = 0;
     PAINS.forEach(function (p, i) {
-      painsEl.children[i].setAttribute('aria-pressed', !!sel[i]);
+      painsEl.children[i].firstChild.setAttribute('aria-pressed', !!sel[i]);
       topicsEl.children[i].setAttribute('aria-pressed', !!sel[i]);
       if (sel[i]) n++;
     });
@@ -658,13 +989,15 @@ footer{padding:64px 0 40px}
     $('#start-text').textContent = n ? 'Omówimy ' + n + ' zaznaczone obszary i policzymy, ile godzin oddają.' : 'Bezpłatnie, online. Po rozmowie dostajesz raport z wyceną.';
   }
   PAINS.forEach(function (p, i) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip'; b.textContent = p[0];
+    var li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'pain';
+    b.innerHTML = '<span class="box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>' + p[0] + '<small>' + AREA[p[1]] + '</small><span class="ai">AI: ' + p[2] + '</span></span>';
     b.addEventListener('click', function () {
       sel[i] = !sel[i]; syncSel();
-      $('#pain-detail').innerHTML = '<span class="ai">AI · ' + AREA[p[1]] + '</span><p style="font-size:19px">' + p[2] + '</p>';
+      [].forEach.call(painsEl.children, function (x) { x.firstChild.classList.toggle('open', x.firstChild === b); });
+      if (window.setScene) window.setScene(p[1]);
     });
-    painsEl.appendChild(b);
+    li.appendChild(b); painsEl.appendChild(li);
     var c = document.createElement('button');
     c.type = 'button'; c.className = 'chip'; c.textContent = p[0];
     c.addEventListener('click', function () { sel[i] = !sel[i]; syncSel(); });
