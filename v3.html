@@ -1,0 +1,768 @@
+<!doctype html>
+<!--
+  automatyzacja-ai.com · landing, wersja 3: minimalizm w stylu automation.house + Liquid Glass (Apple).
+  Szkło tylko na warstwie funkcyjnej (nawigacja, przyciski, przełączniki, pasek czytnika PDF),
+  karty z treścią mają lżejszy matowy materiał, pod spodem kolorowe tło, które szkło "łapie".
+  Rezerwacja, newsletter i kontakt działają tylko w przeglądarce (bez wysyłki danych).
+-->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatyzacja AI dla firm · automatyzacja-ai.com</title>
+<meta name="description" content="Automatyzujemy powtarzalne procesy w firmach: sprzedaż, marketing, obsługa klienta, praca zespołu. Bezpłatny audyt AI w 30 minut.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="assets/logo-znak.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,500..700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokeny ----------
+   Ciemny (domyślny): tło #07080C, tekst #F5F5F7 (19:1), tekst2 #A1A1AA (7.6:1), akcent tekstu #FF7A3D (7.9:1)
+   Jasny: tło #F2F3F7, tekst #1D1D1F (15:1), tekst2 #5F5F66 (5.9:1), akcent tekstu #B83A00 (5.3:1)
+   Przycisk główny: #000 na #FF4D00 (6.3:1) w obu trybach
+*/
+:root{
+  --bg:#07080C; --text:#F5F5F7; --text2:#A1A1AA; --accent-text:#FF7A3D; --accent:#FF4D00;
+  --orb1:rgba(255,77,0,.42); --orb2:rgba(61,123,255,.32); --orb3:rgba(168,85,247,.22);
+  --glass:rgba(255,255,255,.08); --glass-strong:rgba(255,255,255,.12);
+  --edge:rgba(255,255,255,.16); --edge-hi:rgba(255,255,255,.38);
+  --mat:rgba(20,21,28,.55); --mat-edge:rgba(255,255,255,.09);
+  --shadow:0 24px 60px -24px rgba(0,0,0,.7);
+  --field:rgba(255,255,255,.06);
+  --display:'Archivo',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --r:24px; --r-s:14px;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --bg:#F2F3F7; --text:#1D1D1F; --text2:#5F5F66; --accent-text:#B83A00;
+    --orb1:rgba(255,106,43,.34); --orb2:rgba(61,123,255,.26); --orb3:rgba(168,85,247,.18);
+    --glass:rgba(255,255,255,.55); --glass-strong:rgba(255,255,255,.7);
+    --edge:rgba(255,255,255,.7); --edge-hi:rgba(255,255,255,.95);
+    --mat:rgba(255,255,255,.6); --mat-edge:rgba(0,0,0,.06);
+    --shadow:0 24px 60px -28px rgba(30,30,60,.28);
+    --field:rgba(255,255,255,.75);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 var(--body);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--accent-text)}
+p{margin:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* Kolorowe tło pod szkłem (warstwa treści) */
+.backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.backdrop i{position:absolute;border-radius:50%;filter:blur(90px)}
+.backdrop i:nth-child(1){width:60vw;height:60vw;left:-15vw;top:-20vw;background:var(--orb1)}
+.backdrop i:nth-child(2){width:55vw;height:55vw;right:-20vw;top:20vh;background:var(--orb2)}
+.backdrop i:nth-child(3){width:50vw;height:50vw;left:20vw;bottom:-30vw;background:var(--orb3)}
+.backdrop::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(#000,transparent 80%)}
+@media (prefers-color-scheme:light){.backdrop::after{background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1px)}}
+
+/* Liquid Glass: tylko kontrolki */
+.glass{position:relative;background:linear-gradient(180deg,var(--glass-strong),var(--glass));-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--edge-hi),inset 0 -1px 0 rgba(255,255,255,.04),var(--shadow)}
+/* Materiał treści: spokojniejszy, gęstszy */
+.mat{background:var(--mat);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border:1px solid var(--mat-edge);border-radius:var(--r)}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  .glass,.mat{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg);border-color:var(--text2)}
+  .backdrop{display:none}
+}
+
+/* Przyciski */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font:600 16px/1 var(--body);text-decoration:none;cursor:pointer;border:0;white-space:nowrap;color:var(--text)}
+.btn svg{flex:none}
+.btn-primary{position:relative;background:var(--accent);color:#000;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 6px rgba(0,0,0,.18),0 10px 30px -8px rgba(255,77,0,.55)}
+.btn-primary::after{content:"";position:absolute;inset:1px 1px 50% 1px;border-radius:999px 999px 40% 40%;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,0));pointer-events:none}
+.btn-primary:hover{filter:brightness(1.07)}
+.btn[disabled]{opacity:.4;cursor:default;filter:saturate(.3);box-shadow:none}
+.btn-sm{min-height:40px;padding:0 18px;font-size:14px}
+.link{color:var(--accent-text);font-weight:600;text-decoration:none;display:inline-flex;gap:6px;align-items:center;min-height:44px}
+.link:hover{text-decoration:underline}
+
+/* Nawigacja: pływająca kapsuła szkła */
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;width:min(1080px,calc(100% - 24px));border-radius:999px;display:flex;align-items:center;gap:24px;padding:8px 8px 8px 20px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;flex:none}
+.brand img{height:18px;width:auto}
+.brand img.znak{height:20px}
+@media (prefers-color-scheme:dark){.brand img{filter:invert(1) hue-rotate(180deg)}}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0 auto;padding:0}
+.nav ul a{display:block;padding:10px 14px;border-radius:999px;color:var(--text2);text-decoration:none;font-size:14px}
+.nav ul a:hover{color:var(--text);background:var(--glass)}
+.menu{display:none;margin-left:auto}
+.menu summary{list-style:none;cursor:pointer;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.menu summary::-webkit-details-marker{display:none}
+.menu-panel{position:absolute;left:0;right:0;top:calc(100% + 10px);border-radius:28px;padding:12px;display:flex;flex-direction:column}
+.menu-panel a{color:var(--text);text-decoration:none;font-size:19px;font-weight:600;padding:14px 16px;border-radius:16px}
+.menu-panel a:hover{background:var(--glass)}
+.menu-panel .btn{margin-top:8px}
+@media (max-width:900px){.nav ul,.nav .nav-cta{display:none}.menu{display:block}.nav{padding:6px 6px 6px 18px}}
+
+/* Sekcje: jeden nagłówek na środku, pod nim jeden element */
+section{padding:128px 0}
+.title{text-align:center;max-width:860px;margin:0 auto 56px}
+.title h2,.hero h1{font-family:var(--display);font-stretch:106%;font-weight:700;letter-spacing:-0.03em;margin:0;text-wrap:balance}
+.title h2{font-size:clamp(32px,4.4vw,54px);line-height:1.06}
+.title h2 span,.hero h1 span{color:var(--accent-text)}
+.title p{margin:18px auto 0;max-width:600px;color:var(--text2);font-size:18px}
+@media (max-width:760px){section{padding:80px 0}.title{margin-bottom:36px}}
+
+/* Hero */
+.hero{padding:168px 0 64px;text-align:center}
+.hero h1{font-size:clamp(46px,7vw,92px);line-height:.98}
+.hero .sub{margin:24px auto 0;max-width:620px;color:var(--text2);font-size:clamp(18px,1.6vw,20px)}
+.hero .actions{margin-top:36px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero .note{margin-top:14px;font-size:14px;color:var(--text2)}
+.benefits{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;padding:0;margin:56px auto 0;max-width:900px}
+.benefits li{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600}
+.benefits svg{color:var(--accent-text)}
+@media (max-width:760px){.hero{padding:120px 0 48px}}
+
+/* Czytnik PDF jako okno */
+.viewer{margin:64px auto 0;max-width:920px}
+.pdfv{min-width:0}
+.pdfv-box{height:640px;display:flex;flex-direction:column;border-radius:28px;overflow:hidden;min-width:0}
+.pdfv-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 16px;margin:10px;border-radius:999px;font-size:14px;z-index:1}
+.pdfv-name{display:flex;align-items:center;gap:8px;min-width:0;font-weight:600}
+.pdfv-name span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dots{display:flex;gap:6px;margin-right:6px}.dots i{width:11px;height:11px;border-radius:50%;background:#FF5F57}.dots i:nth-child(2){background:#FEBC2E}.dots i:nth-child(3){background:#28C840}
+.pdfv-grp{display:flex;align-items:center;gap:2px;flex:none}
+.pdfv-btn{width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:50%;color:var(--text);cursor:pointer;padding:0}
+.pdfv-btn:hover{background:var(--glass-strong)}
+.pdfv-btn:disabled{opacity:.3;cursor:default;background:transparent}
+.pdfv-pg,.pdfv-zoom{font-variant-numeric:tabular-nums;min-width:44px;text-align:center;color:var(--text2)}
+.pdfv-view{flex:1;min-width:0;overflow:auto;padding:8px 24px 24px;overscroll-behavior:contain}
+.pdfv-pages{display:flex;flex-direction:column;align-items:center;gap:20px;min-width:min-content}
+.pdfv-pages canvas{display:block;background:#fff;border-radius:6px;box-shadow:0 12px 40px -10px rgba(0,0,0,.5)}
+.pdfv-msg{color:var(--text2);padding:48px 0}
+.viewer figcaption{margin-top:16px;text-align:center;font-size:14px;color:var(--text2)}
+@media (max-width:760px){.pdfv-box{height:520px}.pdfv-view{padding:4px 12px 12px}.hide-sm{display:none!important}}
+
+/* Segmented control (szkło) */
+.seg{display:flex;width:max-content;max-width:100%;margin:0 auto 32px;padding:5px;border-radius:999px;gap:2px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;min-height:42px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--text2);font:600 15px/1 var(--body);cursor:pointer}
+.seg button[aria-selected="true"]{color:var(--text);background:var(--glass-strong);box-shadow:inset 0 1px 0 var(--edge-hi),0 4px 14px -6px rgba(0,0,0,.4)}
+.area{display:grid;grid-template-columns:1fr 1.15fr;gap:0;overflow:hidden}
+.area[hidden]{display:none}
+.area img{width:100%;height:100%;min-height:420px;object-fit:cover}
+.area .in{padding:40px}
+.area ul{list-style:none;margin:0;padding:0}
+.area li{padding:14px 0;border-bottom:1px solid var(--mat-edge)}
+.area li:last-child{border:0}
+.area strong{display:block;font-weight:600}
+.area li span{color:var(--text2);font-size:15px}
+@media (max-width:760px){.area{grid-template-columns:1fr}.area img{min-height:0;height:220px}.area .in{padding:24px}}
+
+/* Oszczędności: chipy */
+.pains{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:920px;margin:0 auto}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;font:500 15px/1.2 var(--body);color:var(--text);cursor:pointer;border:1px solid var(--mat-edge);background:var(--mat);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.chip[aria-pressed="true"],.chip[aria-checked="true"]{background:var(--accent);color:#000;border-color:transparent;font-weight:600}
+.chip:disabled{opacity:.35;cursor:default}
+.chip.taken{text-decoration:line-through}
+.pain-out{max-width:640px;margin:32px auto 0;text-align:center;min-height:88px}
+.pain-out .ai{display:inline-block;font-size:13px;font-weight:700;color:var(--accent-text);margin-bottom:6px}
+.pain-out .cnt{margin-top:18px;font-size:14px;color:var(--text2)}
+
+/* Siatki kart */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{padding:28px}
+.num{display:inline-flex;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;font:700 14px/1 var(--display);margin-bottom:18px;color:var(--text)}
+.card h3{font:600 20px/1.25 var(--display);letter-spacing:-0.01em;margin:0 0 6px}
+.card p{color:var(--text2);font-size:15px}
+.card .ex{margin-top:14px;padding-top:14px;border-top:1px solid var(--mat-edge);font-size:14px}
+.center{text-align:center;margin-top:28px}
+details.more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--accent-text);font-weight:600;min-height:44px}
+details.more summary::-webkit-details-marker{display:none}
+details.more[open] summary svg{transform:rotate(90deg)}
+.story{max-width:760px;margin:20px auto 0;text-align:left;display:grid;gap:14px;color:var(--text2);padding:32px}
+.story b{color:var(--text)}
+.tools .card h3{font-size:17px;margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--field);border:1px solid var(--mat-edge)}
+.steps .t{font-size:13px;font-weight:700;color:var(--accent-text);margin-bottom:10px}
+.steps .get{margin-top:16px;padding-top:14px;border-top:1px solid var(--mat-edge);font-size:14px}
+@media (max-width:900px){.grid3,.grid4{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.grid3,.grid4{grid-template-columns:1fr}.card{padding:22px}}
+
+/* Bezpieczeństwo */
+.pseudo{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;max-width:960px;margin:0 auto}
+.pseudo .card{display:flex;flex-direction:column;gap:10px}
+.pseudo .lbl{font-size:13px;font-weight:700;color:var(--text2)}
+.pseudo .note{font-size:14px;color:var(--text2);margin-top:auto}
+.pii{background:rgba(255,77,0,.22);padding:1px 4px;border-radius:5px}
+.tok{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:.88em;background:var(--field);border:1px solid var(--mat-edge);padding:1px 6px;border-radius:6px;white-space:nowrap}
+.arrow{display:flex;align-items:center;color:var(--text2)}
+.measures{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.measures .card{padding:22px}
+.measures h3{font-size:16px}
+.measures em{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--accent-text);margin-top:10px}
+@media (max-width:900px){.measures{grid-template-columns:1fr 1fr}.pseudo{grid-template-columns:1fr}.arrow{justify-content:center;transform:rotate(90deg)}}
+@media (max-width:560px){.measures{grid-template-columns:1fr}}
+
+/* Audyt */
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:-16px auto 48px}
+.stats div{padding:16px 26px;border-radius:22px;text-align:center;min-width:150px}
+.stats b{display:block;font:700 30px/1.1 var(--display);letter-spacing:-0.02em}
+.stats span{font-size:13px;color:var(--text2)}
+.audit{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.audit>*{min-width:0}
+.agenda{padding:12px 28px}
+.agenda details{border-bottom:1px solid var(--mat-edge)}
+.agenda details:last-of-type{border:0}
+.agenda summary{display:grid;grid-template-columns:78px 1fr 20px;gap:10px;align-items:baseline;padding:16px 0;cursor:pointer;list-style:none}
+.agenda summary::-webkit-details-marker{display:none}
+.agenda .min{font-size:13px;color:var(--text2);font-variant-numeric:tabular-nums}
+.agenda .ttl{font-weight:600}
+.agenda .res{display:block;font-weight:400;font-size:14px;color:var(--text2)}
+.agenda .chev{color:var(--text2);align-self:center;transition:transform .2s}
+.agenda details[open] .chev{transform:rotate(90deg)}
+.agenda ul{margin:0 0 16px 88px;padding-left:16px;color:var(--text2);font-size:14px}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:18px 0 8px;font-size:14px;color:var(--text2)}
+.yn b{display:block;color:var(--text);margin-bottom:4px;font-size:15px}
+.yn ul{margin:0;padding-left:16px}
+.book{padding:28px;position:sticky;top:100px}
+.book h3{font:600 22px/1.2 var(--display);margin:0 0 4px}
+.book .lbl{font-size:14px;color:var(--text2);margin-bottom:18px}
+.book .k{font-size:13px;font-weight:700;margin:0 0 8px;color:var(--text2)}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:14px;scrollbar-width:thin}
+.days .chip{flex:none;min-height:52px;border-radius:16px;padding:6px 12px;line-height:1.15}
+.days .chip small{display:block;font-size:11px;opacity:.7}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.slots .chip{border-radius:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label,.field .lab{font-size:13px;font-weight:700;color:var(--text2)}
+.field input,.field textarea{font:16px/1.4 var(--body);color:var(--text);background:var(--field);border:1px solid var(--mat-edge);border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
+.field input::placeholder,.field textarea::placeholder{color:var(--text2);opacity:.8}
+.err{font-size:13px;color:var(--accent-text)}
+.topics{display:flex;flex-wrap:wrap;gap:6px}
+.topics .chip{min-height:36px;font-size:13px;padding:0 12px}
+.legal{font-size:12px;color:var(--text2);margin-top:12px;line-height:1.45}
+.done dl{display:grid;gap:8px;margin:14px 0}
+.done dl div{display:grid;grid-template-columns:70px 1fr;gap:10px;font-size:14px}
+.done dt{color:var(--text2)}.done dd{margin:0}
+.textbtn{background:none;border:0;padding:0;font:inherit;color:var(--accent-text);cursor:pointer;font-weight:600}
+@media (max-width:900px){.audit{grid-template-columns:1fr}.book{position:static}}
+@media (max-width:560px){.agenda{padding:8px 20px}.agenda ul{margin-left:0}.yn{grid-template-columns:1fr}.book{padding:20px}}
+
+/* Blog: pozioma taśma */
+.posts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:14px;overflow-x:auto;padding:4px 24px 16px;scroll-snap-type:x mandatory;scrollbar-width:none;max-width:1120px;margin:0 auto}
+.posts::-webkit-scrollbar{display:none}
+.posts a{scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:200px;padding:24px;text-decoration:none;color:var(--text)}
+.posts small{font-size:13px;color:var(--text2)}
+.posts strong{font:600 19px/1.3 var(--display);letter-spacing:-0.01em}
+.posts .go{font-size:14px;color:var(--accent-text);font-weight:600}
+
+/* FAQ */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:10px}
+.faq details{border-radius:20px;padding:0 22px}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;cursor:pointer;list-style:none;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq .pm{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.faq details[open] .pm{transform:rotate(45deg)}
+.faq p{padding:0 40px 20px 0;color:var(--text2)}
+
+/* Finał */
+.final{text-align:center}
+.final .title{margin-bottom:28px}
+.news{max-width:620px;margin:56px auto 0;padding:28px;text-align:left}
+.news h3{font:600 20px/1.25 var(--display);margin:0 0 6px}
+.news form{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.news .field{flex:1 1 220px;margin:0}
+footer{padding:64px 0 40px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.foot .contact{padding:28px}
+.foot .contact h3{font:600 22px/1.2 var(--display);margin:0 0 18px}
+.foot .two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.foot .side{padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.foot .side nav{display:flex;flex-direction:column;gap:6px}
+.foot .side nav a{color:var(--text);text-decoration:none;font-size:17px;padding:4px 0}
+.foot .side nav a:hover{color:var(--accent-text)}
+.copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;margin-top:28px;font-size:13px;color:var(--text2)}
+.copy a{color:var(--text2)}
+.ok{color:var(--text)!important;font-weight:600}
+@media (max-width:760px){.foot{grid-template-columns:1fr}.foot .two{grid-template-columns:1fr}.foot .contact,.foot .side{padding:22px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="nav glass">
+  <a class="brand" href="#top" aria-label="automatyzacja-ai, strona główna"><img class="znak" src="assets/logo-znak.png" alt="" width="218" height="182"><img src="assets/logo-napis.png" alt="automatyzacja-ai" width="1596" height="186"></a>
+  <nav aria-label="Główna"><ul>
+    <li><a href="#obszary">Obszary</a></li>
+    <li><a href="#agent">Agent AI</a></li>
+    <li><a href="#technologie">Technologie</a></li>
+    <li><a href="#bezpieczenstwo">Bezpieczeństwo</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul></nav>
+  <a class="btn btn-primary btn-sm nav-cta" href="#audyt">Umówmy wstępny audyt</a>
+  <details class="menu">
+    <summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg></summary>
+    <div class="menu-panel glass">
+      <a href="#obszary">Obszary</a><a href="#agent">Agent AI</a><a href="#technologie">Technologie</a><a href="#bezpieczenstwo">Bezpieczeństwo</a><a href="#faq">FAQ</a>
+      <a class="btn btn-primary" href="#audyt">Umówmy wstępny audyt</a>
+    </div>
+  </details>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Unowocześnij firmę.<br><span>Zoptymalizuj procesy.</span></h1>
+    <p class="sub">Zautomatyzujemy powtarzalne procesy w Twojej firmie. Uwolnimy potencjał Twojego zespołu. Ułatwimy szybszy wzrost biznesu.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#audyt">Umówmy wstępny audyt <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn glass" href="#raport">Zobacz przykładowy raport</a>
+    </div>
+    <p class="note">30 minut online, bezpłatnie</p>
+    <ul class="benefits" aria-label="Korzyści">
+      <li class="glass"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Zwiększ efektywność firmy</li>
+      <li class="glass"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Oszczędzaj czas</li>
+      <li class="glass"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Zmniejsz koszty operacyjne</li>
+      <li class="glass"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Przejdź na wyższy poziom organizacji</li>
+    </ul>
+    <figure class="viewer pdfv" id="raport" style="margin-bottom:0">
+      <div class="pdfv-box mat" role="region" aria-label="Przykładowy raport PDF">
+        <div class="pdfv-bar glass">
+          <div class="pdfv-name"><span class="dots hide-sm" aria-hidden="true"><i></i><i></i><i></i></span><span>raport_listopad_2026.pdf</span></div>
+          <div class="pdfv-grp">
+            <button type="button" class="pdfv-btn" data-act="prev" aria-label="Poprzednia strona"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <span class="pdfv-pg" aria-live="polite"><span data-pg>1</span> / <span data-pgs>3</span></span>
+            <button type="button" class="pdfv-btn" data-act="next" aria-label="Następna strona"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="pdfv-grp">
+            <button type="button" class="pdfv-btn hide-sm" data-act="out" aria-label="Pomniejsz"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <span class="pdfv-zoom hide-sm" data-zoom>100%</span>
+            <button type="button" class="pdfv-btn hide-sm" data-act="in" aria-label="Powiększ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+            <button type="button" class="pdfv-btn" data-act="dl" aria-label="Pobierz PDF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>
+          </div>
+        </div>
+        <div class="pdfv-view" tabindex="0" aria-label="Strony raportu"><div class="pdfv-pages"><div class="pdfv-msg">Wczytywanie raportu…</div></div></div>
+      </div>
+      <figcaption>Przykładowy raport miesięczny. Taki raport efektu dostajesz po wdrożeniu.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="obszary">
+  <div class="wrap">
+    <div class="title"><h2>Cztery obszary firmy, <span>gdzie AI odciąży zespół.</span></h2></div>
+    <div class="seg glass" role="tablist" aria-label="Obszary automatyzacji">
+      <button role="tab" id="t-sales" aria-controls="p-sales" aria-selected="true">Sprzedaż</button>
+      <button role="tab" id="t-mkt" aria-controls="p-mkt" aria-selected="false" tabindex="-1">Marketing</button>
+      <button role="tab" id="t-cs" aria-controls="p-cs" aria-selected="false" tabindex="-1">Obsługa klienta</button>
+      <button role="tab" id="t-team" aria-controls="p-team" aria-selected="false" tabindex="-1">Praca zespołowa</button>
+    </div>
+    <div class="area mat" role="tabpanel" id="p-sales" aria-labelledby="t-sales">
+      <img src="assets/obszar-sprzedaz.jpg" alt="Ilustracja: dokumenty sprzedażowe łączą się w jedną listę zamówień" width="900" height="1125" loading="lazy">
+      <div class="in"><ul>
+        <li><strong>Zamówienia B2B z PDF i maili</strong><span>System odczytuje pozycje i zapisuje je w systemie.</span></li>
+        <li><strong>Oferty dla partnerów</strong><span>Gotowa oferta z cennikiem i stanami czeka na akceptację.</span></li>
+        <li><strong>Kwalifikacja zapytań i follow-up</strong><span>Zapytanie od razu trafia do właściwej osoby z opisem firmy.</span></li>
+        <li><strong>Dostępność i stany w kanałach</strong><span>Zmiana stanu aktualizuje wszystkie kanały i partnerów.</span></li>
+        <li><strong>Marża według produktu i kanału</strong><span>Raport pokazuje, na czym naprawdę zarabiasz.</span></li>
+      </ul><a class="link" href="#audyt" data-topic="sales">Omówmy ten obszar <span aria-hidden="true">→</span></a></div>
+    </div>
+    <div class="area mat" role="tabpanel" id="p-mkt" aria-labelledby="t-mkt" hidden>
+      <img src="assets/obszar-marketing.jpg" alt="Ilustracja: megafon i odbiorcy komunikatu" width="900" height="1125" loading="lazy">
+      <div class="in"><ul>
+        <li><strong>Opisy, SEO i tłumaczenia</strong><span>Z jednej karty produktu powstają opisy do wszystkich kanałów.</span></li>
+        <li><strong>Aktualizacja treści w kanałach</strong><span>Zmiana parametru trafia do sklepu, marketplace’ów i feedów.</span></li>
+        <li><strong>Grafiki i warianty reklam</strong><span>Z packshotów powstają formaty reklamowe do akceptacji.</span></li>
+        <li><strong>Kalendarz i publikacja treści</strong><span>Premiera tworzy zadania, szkice postów i harmonogram.</span></li>
+        <li><strong>Raporty i alerty kampanii</strong><span>Wyniki kampanii w jednym raporcie, alert przy przepalaniu budżetu.</span></li>
+        <li><strong>Monitoring konkurencji</strong><span>Alert, gdy ktoś sprzedaje Twój produkt poniżej cennika.</span></li>
+      </ul><a class="link" href="#audyt" data-topic="mkt">Omówmy ten obszar <span aria-hidden="true">→</span></a></div>
+    </div>
+    <div class="area mat" role="tabpanel" id="p-cs" aria-labelledby="t-cs" hidden>
+      <img src="assets/obszar-obsluga.jpg" alt="Ilustracja: konsultantka i status przesyłki" width="900" height="1125" loading="lazy">
+      <div class="in"><ul>
+        <li><strong>Asystent zakupowy</strong><span>Doradza, który produkt wybrać, trudne pytania oddaje ludziom.</span></li>
+        <li><strong>Status zamówienia i dostawy</strong><span>Klient sam dostaje odpowiedź „gdzie jest moja paczka”.</span></li>
+        <li><strong>Zwroty i reklamacje</strong><span>Formularz zbiera dane i zdjęcia, sprawa trafia do właściwej osoby.</span></li>
+        <li><strong>Opinie i odpowiedzi</strong><span>AI grupuje opinie i przygotowuje odpowiedzi do akceptacji.</span></li>
+        <li><strong>Komunikacja po zakupie</strong><span>Instrukcja, przypomnienie i propozycja akcesoriów we właściwym momencie.</span></li>
+      </ul><a class="link" href="#audyt" data-topic="cs">Omówmy ten obszar <span aria-hidden="true">→</span></a></div>
+    </div>
+    <div class="area mat" role="tabpanel" id="p-team" aria-labelledby="t-team" hidden>
+      <img src="assets/obszar-zespol.jpg" alt="Ilustracja: zadania ze spotkania przypisane członkom zespołu" width="900" height="1125" loading="lazy">
+      <div class="in"><ul>
+        <li><strong>Notatki i zadania po spotkaniach</strong><span>Ustalenia same trafiają jako zadania do CRM.</span></li>
+        <li><strong>Firmowa baza wiedzy</strong><span>Asystent odpowiada zespołowi na podstawie Waszych dokumentów.</span></li>
+        <li><strong>Podsumowania dla zespołu</strong><span>Liczby na poniedziałkowe spotkanie przychodzą same.</span></li>
+        <li><strong>Przepływ danych między narzędziami</strong><span>Dane przechodzą dalej bez kopiowania.</span></li>
+      </ul><a class="link" href="#audyt" data-topic="team">Omówmy ten obszar <span aria-hidden="true">→</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section id="czas">
+  <div class="wrap">
+    <div class="title"><h2>Gdzie można zaoszczędzić <span>czas pracy zespołu?</span></h2><p>Zaznacz, od których procesów zaczniemy audyt.</p></div>
+    <div class="pains" id="pains" role="group" aria-label="Procesy do audytu"></div>
+    <div class="pain-out" aria-live="polite">
+      <div id="pain-detail"><span class="ai">AI</span><p class="muted" style="color:var(--text2)">Kliknij proces, żeby zobaczyć, co przejmuje AI.</p></div>
+      <p class="cnt"><span id="pain-cnt">0</span> / 10 zaznaczone · <a class="link" href="#audyt" style="min-height:auto">Umówmy wstępny audyt</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="agent">
+  <div class="wrap">
+    <div class="title"><h2>Z czego składa się <span>Twój agent.</span></h2><p>Sześć elementów na jednym przykładzie: zamówienie od hurtowni.</p></div>
+    <ol class="grid3" style="list-style:none;margin:0;padding:0">
+      <li class="mat card"><span class="num glass">1</span><h3>Wejście</h3><p>Mail, formularz, czat albo PDF od partnera.</p><p class="ex">Dystrybutor wysyła zamówienie w PDF.</p></li>
+      <li class="mat card"><span class="num glass">2</span><h3>Wiedza</h3><p>Twój katalog, cenniki, procedury i historia zamówień.</p><p class="ex">Agent sprawdza kody produktów i cennik partnera.</p></li>
+      <li class="mat card"><span class="num glass">3</span><h3>Reguły</h3><p>Model AI plus reguły ustalone z Tobą: progi, wyjątki, ton.</p><p class="ex">Jednego kodu brak, więc reguła każe zapytać handlowca.</p></li>
+      <li class="mat card"><span class="num glass">4</span><h3>Działanie</h3><p>Odpowiada, zapisuje zamówienia, aktualizuje systemy.</p><p class="ex">Reszta pozycji trafia do systemu, partner dostaje potwierdzenie.</p></li>
+      <li class="mat card"><span class="num glass">5</span><h3>Kontrola</h3><p>Akceptacja tam, gdzie chcesz, i pełny zapis działań.</p><p class="ex">Handlowiec jednym kliknięciem uzupełnia brakujący kod.</p></li>
+      <li class="mat card"><span class="num glass">6</span><h3>Pomiar</h3><p>Czas obsługi, błędy i sprawy przekazane ludziom.</p><p class="ex">Raport pokazuje czas obsługi przed i po wdrożeniu.</p></li>
+    </ol>
+    <details class="more center">
+      <summary>Przeczytaj cały przykład: hurtownia Nord <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary>
+      <div class="story mat">
+        <p><b>Wejście.</b> W poniedziałek o 7:40 hurtownia Nord wysyła na adres zamówień plik PDF z 14 pozycjami. Agent sam rozpoznaje, że to zamówienie, a nie zapytanie czy reklamacja, przypisuje je do partnera po adresie nadawcy i numerze klienta i zakłada sprawę w kolejce, zanim ktoś z zespołu otworzy pocztę.</p>
+        <p><b>Wiedza.</b> Agent porównuje każdą z 14 pozycji z katalogiem i cennikiem przypisanym do hurtowni Nord. Sprawdza kody EAN, warianty i aktualne stany w magazynie. Korzysta tylko z Waszych danych: katalogu, cenników i historii zamówień partnera, więc nie zgaduje i nie podsuwa produktów spoza oferty.</p>
+        <p><b>Reguły.</b> Trzynaście pozycji zgadza się z katalogiem, ale kod NRD-900 nie istnieje, a jedna ilość przekracza stan o 40 sztuk. Reguły ustalone z Tobą mówią jasno: brakujący kod i zbyt duża ilość nie przechodzą automatycznie. Agent przygotowuje zamiennik i oznacza zamówienie do decyzji handlowca.</p>
+        <p><b>Działanie.</b> Pozycje bez zastrzeżeń trafiają od razu do systemu z poprawnymi cenami i terminem realizacji. Partner dostaje mailowe potwierdzenie z listą przyjętych pozycji i informacją, że dwie czekają na decyzję. Trwa to kilka sekund, a w systemie widać, które dane wpisał agent, a które człowiek.</p>
+        <p><b>Kontrola.</b> Handlowiec dostaje powiadomienie z gotowym kontekstem: oryginalny PDF, dwie zaznaczone pozycje i propozycję zamiennika. Jednym kliknięciem akceptuje zamiennik i zmniejsza ilość do stanu. Każda akcja agenta i człowieka jest zapisana, więc łatwo odtworzyć, kto i kiedy podjął decyzję.</p>
+        <p><b>Pomiar.</b> Po miesiącu raport pokazuje, ile zamówień agent obsłużył sam, ile przekazał ludziom i dlaczego oraz jak skrócił się czas od maila do potwierdzenia. Na tej podstawie dopisujemy nowe reguły, np. zamiennik dla wycofanych kodów, i z każdym tygodniem mniej spraw trafia do zespołu.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="technologie">
+  <div class="wrap">
+    <div class="title"><h2>Łączymy narzędzia, <span>których już używasz.</span></h2></div>
+    <div class="grid4 tools">
+      <div class="mat card"><h3>Sklepy i marketplace’y</h3><div class="tags"><span>Shopify</span><span>Shoper</span><span>IdoSell</span><span>WooCommerce</span><span>Allegro</span><span>Amazon</span></div></div>
+      <div class="mat card"><h3>Sprzedaż, magazyn, finanse</h3><div class="tags"><span>BaseLinker</span><span>Subiekt</span><span>Comarch Optima</span><span>Fakturownia</span><span>InPost</span><span>Gmail</span></div></div>
+      <div class="mat card"><h3>CRM i marketing</h3><div class="tags"><span>Pipedrive</span><span>HubSpot</span><span>Klaviyo</span><span>Google Ads</span><span>Meta Ads</span><span>GA4</span></div></div>
+      <div class="mat card"><h3>Automatyzacja i AI</h3><div class="tags"><span>n8n</span><span>Make</span><span>Zapier</span><span>OpenAI</span><span>Claude</span><span>Gemini</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="etapy">
+  <div class="wrap">
+    <div class="title"><h2>Od rozmowy <span>do działającego procesu.</span></h2></div>
+    <ol class="grid4 steps" style="list-style:none;margin:0;padding:0">
+      <li class="mat card"><div class="t">30 minut</div><h3>Rozmowa</h3><p>Wybieramy pierwszy proces do automatyzacji.</p><p class="get">Dostajesz mapę procesów i priorytety</p></li>
+      <li class="mat card"><div class="t">1-2 tygodnie</div><h3>Przegląd procesu</h3><p>Rozpisujemy go krok po kroku, razem z wyjątkami.</p><p class="get">Dostajesz stałą wycenę i miernik efektu</p></li>
+      <li class="mat card"><div class="t">2-6 tygodni</div><h3>Wdrożenie</h3><p>Uruchamiamy automatyzację na Twoich danych.</p><p class="get">Dostajesz działający proces</p></li>
+      <li class="mat card"><div class="t">Stale</div><h3>Opieka i pomiar</h3><p>Mierzymy efekt i rozwijamy kolejne procesy.</p><p class="get">Dostajesz comiesięczny raport efektu</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="bezpieczenstwo">
+  <div class="wrap">
+    <div class="title"><h2>Bezpieczeństwo w standardzie <span>każdego wdrożenia.</span></h2><p>Pełne bezpieczeństwo i anonimizacja Twoich danych. RODO, AI Act i ustawa o systemach AI.</p></div>
+    <div class="pseudo">
+      <div class="mat card"><span class="lbl">Wiadomość klienta</span><p>Dzień dobry, tu <span class="pii">Anna Nowak</span> (<span class="pii">anna.nowak@poczta.pl</span>, <span class="pii">601 234 567</span>). Zamówienie 4812 przyszło uszkodzone. Co dalej?</p><p class="note">Prawdziwe dane zostają w Twoich systemach.</p></div>
+      <div class="arrow" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="mat card"><span class="lbl">Co widzi model AI</span><p>Dzień dobry, tu <span class="tok">[OSOBA_1]</span> (<span class="tok">[EMAIL_1]</span>, <span class="tok">[TEL_1]</span>). Zamówienie 4812 przyszło uszkodzone. Co dalej?</p><p class="note">Dostawca AI nie poznaje tożsamości klienta. Dane wracają na miejsce tuż przed wysłaniem odpowiedzi.</p></div>
+    </div>
+    <div class="measures">
+      <div class="mat card"><h3>Umowa powierzenia w standardzie</h3><p>Każde wdrożenie zaczynamy od umowy powierzenia. W załączniku lista wszystkich narzędzi, które dotykają Twoich danych.</p><em>RODO art. 28</em></div>
+      <div class="mat card"><h3>Pseudonimizacja przed AI</h3><p>Imiona, e-maile i telefony zamieniamy na znaczniki, zanim treść trafi do modelu.</p><em>RODO art. 32</em></div>
+      <div class="mat card"><h3>Dane w UE albo legalny transfer</h3><p>Gdy model działa w USA, transfer opieramy na Data Privacy Framework i klauzulach SCC.</p><em>RODO art. 44-49</em></div>
+      <div class="mat card"><h3>Tylko API i konta firmowe</h3><p>Żadnych prywatnych czatów. Modele przez API z umową DPA u dostawcy.</p><em>Umowy DPA dostawców</em></div>
+      <div class="mat card"><h3>Logi kasują się same</h3><p>Historia wykonań znika po ustalonym czasie, np. 7-30 dniach.</p><em>Zasada minimalizacji</em></div>
+      <div class="mat card"><h3>Testy na danych fikcyjnych</h3><p>Prawdziwa baza klientów nigdy nie służy do testów.</p><em>RODO art. 25</em></div>
+      <div class="mat card"><h3>Dostępy pod kontrolą</h3><p>Osobny projekt, logowanie dwuskładnikowe, minimalne uprawnienia. Po projekcie oddajemy dostępy.</p><em>RODO art. 32</em></div>
+      <div class="mat card"><h3>Chatbot mówi, że jest AI</h3><p>Każdy asystent jasno informuje, że rozmówca rozmawia ze sztuczną inteligencją.</p><em>AI Act art. 50</em></div>
+    </div>
+    <p class="center" style="color:var(--text2);font-size:15px">Wzór umowy powierzenia dostajesz razem z wyceną.</p>
+  </div>
+</section>
+
+<section id="audyt">
+  <div class="wrap">
+    <div class="title"><h2>Twój bezpłatny audyt AI. <span>3 procesy, które AI może przejąć w tym miesiącu.</span></h2><p>Spotkajmy się na pierwszej rozmowie online i zdiagnozujmy, co warto zautomatyzować w Twojej firmie.</p></div>
+    <div class="stats">
+      <div class="glass"><b>30 min</b><span>rozmowa online</span></div>
+      <div class="glass"><b>0 zł</b><span>bez zobowiązań</span></div>
+      <div class="glass"><b>48 h</b><span>raport z wyceną</span></div>
+    </div>
+    <div class="audit">
+      <div class="mat agenda">
+        <details><summary><span class="min">0-3 min</span><span class="ttl">Poznajemy firmę<span class="res">Wiemy, jak działa Twoja firma.</span></span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><ul><li>Co sprzedajecie i w jakich kanałach</li><li>Jak duży jest zespół i kto za co odpowiada</li><li>Co dziś najbardziej Was spowalnia</li></ul></details>
+        <details><summary><span class="min">3-10 min</span><span class="ttl">Gdzie ucieka czas<span class="res">Lista 5-8 procesów z czasem pracy.</span></span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><ul><li>Zadania zaznaczone przez Ciebie na stronie</li><li>Ile godzin tygodniowo zajmuje każde z nich</li><li>Gdzie są błędy, opóźnienia i wyjątki</li></ul></details>
+        <details><summary><span class="min">10-18 min</span><span class="ttl">Systemy i dane<span class="res">Wiemy, które procesy są technicznie gotowe.</span></span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><ul><li>Sklep, ERP, poczta, CRM i arkusze</li><li>Gdzie są dane i kto ma do nich dostęp</li><li>Co da się połączyć od razu, a co wymaga pracy</li></ul></details>
+        <details><summary><span class="min">18-24 min</span><span class="ttl">Pokaz na żywo<span class="res">Widzisz, jak to wygląda w praktyce.</span></span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><ul><li>Bierzemy jedno Twoje zadanie, np. zamówienie albo pytanie klienta</li><li>Pokazujemy, jak AI je wykonuje krok po kroku</li><li>Wskazujemy, gdzie zostaje decyzja człowieka</li></ul></details>
+        <details><summary><span class="min">24-30 min</span><span class="ttl">3 procesy na start<span class="res">Raport z wyceną dostajesz w 48 godzin.</span></span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><ul><li>Wstępnie wskazujemy 3 procesy na pierwszy miesiąc</li><li>Mówimy wprost, czego nie warto automatyzować</li><li>Ustalamy, co znajdzie się w raporcie</li></ul></details>
+        <div class="yn">
+          <div><b>Na audycie będzie</b><ul><li>Pytania o Twoje procesy i systemy</li><li>Pokaz na żywo jednego zadania</li><li>Szczerze: czego nie automatyzować</li></ul></div>
+          <div><b>Nie będzie</b><ul><li>Prezentacji na 20 slajdów</li><li>Naciskania na decyzję</li><li>Serii telefonów po spotkaniu</li></ul></div>
+        </div>
+      </div>
+
+      <div class="book mat" id="start">
+        <div id="bk1">
+          <h3>Zacznijmy od 30 minut.</h3>
+          <p class="lbl" id="start-text">Bezpłatnie, online. Po rozmowie dostajesz raport z wyceną.</p>
+          <p class="k">Dzień</p>
+          <div class="days" id="days" role="group" aria-label="Dzień"></div>
+          <p class="k">Godzina · Europa/Warszawa</p>
+          <div class="slots" id="slots" role="group" aria-label="Godzina"></div>
+          <div class="row"><span style="font-size:14px;color:var(--text2)" id="chosen" aria-live="polite">Wybierz dzień i godzinę.</span><button class="btn btn-primary" id="to2" type="button" disabled>Dalej</button></div>
+        </div>
+        <form id="bk2" hidden novalidate>
+          <h3>Twoje dane</h3>
+          <p class="lbl"><span id="chosen2"></span> · <button type="button" class="textbtn" id="back1">Zmień termin</button></p>
+          <div class="field"><label for="f-name">Imię *</label><input id="f-name" autocomplete="given-name" required><span class="err" id="e-name" hidden>Podaj imię.</span></div>
+          <div class="field"><label for="f-mail">E-mail firmowy *</label><input id="f-mail" type="email" autocomplete="email" placeholder="imie@firma.pl" required><span class="err" id="e-mail" hidden>Podaj adres e-mail w formacie imie@firma.pl.</span></div>
+          <div class="field"><label for="f-firm">Firma i strona www</label><input id="f-firm" autocomplete="organization"></div>
+          <div class="field"><label for="f-sys">Z jakich systemów korzystacie?</label><input id="f-sys" placeholder="np. BaseLinker, Shoper, Gmail"></div>
+          <div class="field"><span class="lab">Kim jesteście?</span><div class="topics" role="radiogroup" aria-label="Kim jesteście?" id="prof"><button type="button" class="chip" role="radio" aria-checked="true">Marka / producent</button><button type="button" class="chip" role="radio" aria-checked="false">Sklep e-commerce</button></div></div>
+          <div class="field"><span class="lab">Co omówimy? Zaznaczenia z sekcji wyżej są już tutaj.</span><div class="topics" id="topics" role="group" aria-label="Tematy audytu"></div></div>
+          <div class="row"><span style="font-size:13px;color:var(--text2)" id="topic-msg" aria-live="polite">Bez zaznaczeń pomożemy wybrać proces na rozmowie.</span><button class="btn btn-primary" type="submit">Zarezerwuj termin</button></div>
+          <p class="legal">Administratorem danych jest 7N Digital Marketing Sp. z o.o. <a href="#">Polityka prywatności</a></p>
+        </form>
+        <div id="bk3" class="done" hidden tabindex="-1">
+          <h3 id="bye"></h3>
+          <dl><div><dt>Termin</dt><dd id="d-when"></dd></div><div><dt>Gdzie</dt><dd id="d-where"></dd></div><div><dt>Tematy</dt><dd id="d-topics"></dd></div></dl>
+          <div class="row" style="justify-content:flex-start"><a class="btn btn-primary btn-sm" id="gcal" target="_blank" rel="noopener">Dodaj do Google Calendar</a><a class="link" id="ics" download="audyt-ai.ics" href="#">Outlook / .ics</a></div>
+          <p class="legal">Masz 2 minuty? Odpisz na zaproszenie, co uruchamia Twój najbardziej czasochłonny proces. Przyjdziemy ze szkicem jego mapy.</p>
+          <button type="button" class="textbtn" id="again" style="margin-top:8px">Zmień termin</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="blog">
+  <div class="title wrap"><h2>Wiedza, <span>zanim zdecydujesz.</span></h2></div>
+  <div class="posts">
+    <a class="mat" href="#"><small>Produkt i oferta · 6 min</small><strong>Ile kosztuje ręczne aktualizowanie ofert w kilku kanałach?</strong><span class="go">Czytaj →</span></a>
+    <a class="mat" href="#"><small>Zamówienia · 10 min</small><strong>Zamówienia od dystrybutorów w PDF: jak przestać je przepisywać</strong><span class="go">Czytaj →</span></a>
+    <a class="mat" href="#"><small>Obsługa klienta · 6 min</small><strong>Kiedy asystent zakupowy powinien oddać rozmowę sprzedawcy?</strong><span class="go">Czytaj →</span></a>
+    <a class="mat" href="#"><small>Dane i raporty · 9 min</small><strong>Jak policzyć marżę na Allegro, Amazonie i w sklepie w jednym raporcie</strong><span class="go">Czytaj →</span></a>
+    <a class="mat" href="#"><small>Strategia · 7 min</small><strong>Automatyzacja czy kolejny etat? Jak to policzyć przed decyzją</strong><span class="go">Czytaj →</span></a>
+    <a class="mat" href="#"><small>Produkt i oferta · 7 min</small><strong>Opisy produktów AI na marketplace: gdzie automat, a gdzie akceptacja</strong><span class="go">Czytaj →</span></a>
+    <a class="mat" href="#"><small>Prawo i bezpieczeństwo · 6 min</small><strong>AI Act a chatbot w sklepie: co musisz wiedzieć</strong><span class="go">Czytaj →</span></a>
+    <a class="mat" href="#"><small>Strategia · 5 min</small><strong>Od czego zacząć automatyzację w marce: 10 procesów do sprawdzenia</strong><span class="go">Czytaj →</span></a>
+  </div>
+  <p class="center"><a class="link" href="#">Wszystkie artykuły →</a></p>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="title"><h2>Pytania <span>przed rozmową.</span></h2></div>
+    <div class="faq">
+      <details class="mat"><summary>Od czego zależy cena?<span class="pm glass" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Od liczby systemów do połączenia, jakości danych i liczby wyjątków. W raporcie po audycie dostajesz jedną kwotę netto za każdą pozycję.</p></details>
+      <details class="mat"><summary>Co się dzieje, gdy automat się pomyli?<span class="pm glass" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Z góry ustalamy, które sprawy trafiają do człowieka, kto dostaje alert i jak wznowić proces. Wszystkie działania są zapisywane.</p></details>
+      <details class="mat"><summary>Kto ma dostęp do danych i kont?<span class="pm glass" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Konta, dostępy i dokumentacja zostają po Twojej stronie. Przed wdrożeniem ustalamy, jakie dane trafiają do których systemów.</p></details>
+      <details class="mat"><summary>Co z RODO?<span class="pm glass" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Dane przetwarzamy w infrastrukturze w UE, z umową powierzenia. Wskazujemy, który dostawca modeli AI je przetwarza.</p></details>
+      <details class="mat"><summary>Jak szybko zobaczę efekt?<span class="pm glass" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Pierwszy proces zwykle działa po 2-6 tygodniach od przeglądu. Efekt mierzymy względem punktu wyjścia.</p></details>
+      <details class="mat"><summary>Czy chatbot musi informować, że jest AI?<span class="pm glass" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Tak. Projektujemy rozwiązania zgodnie z obowiązkami informacyjnymi z AI Act.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="newsletter">
+  <div class="wrap">
+    <div class="title"><h2>Jaką firmą chcesz być <span>za miesiąc?</span></h2><p>Zacznijmy od 30 minut. Bezpłatnie, online, z raportem i wyceną w 48 godzin.</p></div>
+    <a class="btn btn-primary" href="#start">Umówmy wstępny audyt <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="news mat">
+      <h3>Newsletter „AI Automation”</h3>
+      <p style="color:var(--text2);font-size:15px">Przyślemy Ci listę kontrolną „10 procesów do sprawdzenia”: od jakich obszarów w firmie możesz zacząć automatyzację.</p>
+      <form id="nl" novalidate><div class="field"><label class="sr" for="nl-mail">E-mail firmowy</label><input id="nl-mail" type="email" autocomplete="email" placeholder="E-mail firmowy"></div><button class="btn btn-primary" type="submit">Wyślij mi listę</button></form>
+      <p class="legal" id="nl-msg" aria-live="polite">Zgadzam się na newsletter 7N Digital Marketing. Wypiszesz się jednym kliknięciem.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="contact mat">
+        <h3>Napisz do nas</h3>
+        <form id="contact" novalidate>
+          <div class="two">
+            <div class="field"><label for="c-name">Imię</label><input id="c-name" autocomplete="given-name"></div>
+            <div class="field"><label for="c-mail">E-mail</label><input id="c-mail" type="email" autocomplete="email" placeholder="imie@firma.pl"></div>
+          </div>
+          <div class="field"><label for="c-msg">Wiadomość</label><textarea id="c-msg" rows="3"></textarea></div>
+          <div class="row"><span style="font-size:13px;color:var(--text2)" id="c-note" aria-live="polite">Wysyłając, akceptujesz politykę prywatności.</span><button class="btn btn-primary" type="submit">Wyślij wiadomość</button></div>
+        </form>
+      </div>
+      <div class="side mat">
+        <nav aria-label="Stopka"><a href="#">O nas</a><a href="#blog">Blog</a><a href="#newsletter">Newsletter</a><a href="#">LinkedIn</a></nav>
+        <a class="brand" href="#top" aria-label="automatyzacja-ai, do góry"><img class="znak" src="assets/logo-znak.png" alt="" width="218" height="182"><img src="assets/logo-napis.png" alt="automatyzacja-ai" width="1596" height="186"></a>
+      </div>
+    </div>
+    <div class="copy"><span>© 2026 7N Digital Marketing sp. z o.o., Terenowa 10e, 52-231 Wrocław</span><span><a href="#">Polityka prywatności</a> · <a href="#">Regulamin</a></span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var PAINS = [
+    ['Odpisywanie na te same pytania klientów', 'cs', 'Asystent odpowiada na typowe pytania, trudne oddaje ludziom.'],
+    ['Pytania o status zamówień i zwroty', 'cs', 'Klient dostaje status i instrukcję zwrotu bez udziału zespołu.'],
+    ['Przepisywanie zamówień i dokumentów', 'sales', 'System odczytuje PDF i maile i wpisuje dane do systemu.'],
+    ['Oferty powstają za długo', 'sales', 'Gotowa oferta z cennikiem i stanami czeka tylko na akceptację.'],
+    ['Zapytania i leady czekają na odpowiedź', 'sales', 'Zapytanie od razu trafia do właściwej osoby z opisem klienta.'],
+    ['Opisy i treści produktów od zera', 'mkt', 'Szkice opisów do sklepu i marketplace’ów powstają z jednej karty produktu.'],
+    ['Posty i newslettery w ostatniej chwili', 'mkt', 'Kalendarz treści i szkice postów są gotowe z wyprzedzeniem.'],
+    ['Raporty kampanii ręcznie w Excelu', 'mkt', 'Raport przychodzi sam w poniedziałek rano.'],
+    ['Te same dane w kilku narzędziach', 'team', 'Dane przechodzą między narzędziami same.'],
+    ['Wiedza firmy jest rozproszona', 'team', 'Asystent odpowiada zespołowi na podstawie Waszych dokumentów.']
+  ];
+  var AREA = { cs: 'Obsługa klienta', sales: 'Sprzedaż', mkt: 'Marketing', team: 'Praca zespołowa' };
+  var sel = {};
+
+  /* Obszary */
+  var tabs = [].slice.call(document.querySelectorAll('.seg [role="tab"]'));
+  function pick(t, focus) {
+    tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    if (focus) t.focus();
+    var seg = t.parentElement; seg.scrollTo({ left: t.offsetLeft - (seg.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { pick(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); pick(tabs[(i + 1) % tabs.length], true); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); pick(tabs[(i + tabs.length - 1) % tabs.length], true); }
+    });
+  });
+
+  /* Oszczędności + tematy w rezerwacji (wspólny stan) */
+  var painsEl = $('#pains'), topicsEl = $('#topics');
+  function syncSel() {
+    var n = 0;
+    PAINS.forEach(function (p, i) {
+      painsEl.children[i].setAttribute('aria-pressed', !!sel[i]);
+      topicsEl.children[i].setAttribute('aria-pressed', !!sel[i]);
+      if (sel[i]) n++;
+    });
+    $('#pain-cnt').textContent = n;
+    $('#topic-msg').textContent = n ? 'Omówimy: ' + n + ' ' + (n === 1 ? 'temat' : (n < 5 ? 'tematy' : 'tematów')) + ' i policzymy, ile godzin oddają.' : 'Bez zaznaczeń pomożemy wybrać proces na rozmowie.';
+    $('#start-text').textContent = n ? 'Omówimy ' + n + ' zaznaczone obszary i policzymy, ile godzin oddają.' : 'Bezpłatnie, online. Po rozmowie dostajesz raport z wyceną.';
+  }
+  PAINS.forEach(function (p, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = p[0];
+    b.addEventListener('click', function () {
+      sel[i] = !sel[i]; syncSel();
+      $('#pain-detail').innerHTML = '<span class="ai">AI · ' + AREA[p[1]] + '</span><p style="font-size:19px">' + p[2] + '</p>';
+    });
+    painsEl.appendChild(b);
+    var c = document.createElement('button');
+    c.type = 'button'; c.className = 'chip'; c.textContent = p[0];
+    c.addEventListener('click', function () { sel[i] = !sel[i]; syncSel(); });
+    topicsEl.appendChild(c);
+  });
+  document.querySelectorAll('[data-topic]').forEach(function (a) {
+    a.addEventListener('click', function () { PAINS.forEach(function (p, i) { if (p[1] === a.dataset.topic) sel[i] = true; }); syncSel(); });
+  });
+  syncSel();
+
+  /* Rezerwacja */
+  var SL = ['9:00', '10:00', '11:30', '13:00', '14:30', '16:00'];
+  var DOW = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'];
+  var DOWS = ['Nd', 'Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So'];
+  var MON = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+  var st = { day: null, slot: null };
+  var days = [], d = new Date(); d.setHours(0, 0, 0, 0);
+  while (days.length < 10) { d = new Date(d.getTime() + 864e5); if (d.getDay() % 6) days.push(new Date(d)); }
+  function taken(dt, i) { return (dt.getDate() * 7 + i * 3) % 5 === 0; }
+  var daysEl = $('#days'), slotsEl = $('#slots');
+  days.forEach(function (dt, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip';
+    b.innerHTML = '<small>' + DOWS[dt.getDay()] + '</small>' + dt.getDate() + '.' + String(dt.getMonth() + 1).padStart(2, '0');
+    b.setAttribute('aria-label', DOW[dt.getDay()] + ', ' + dt.getDate() + ' ' + MON[dt.getMonth()]);
+    b.addEventListener('click', function () { st.day = i; st.slot = null; render(); });
+    daysEl.appendChild(b);
+  });
+  SL.forEach(function (s, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = s;
+    b.addEventListener('click', function () { st.slot = i; render(); });
+    slotsEl.appendChild(b);
+  });
+  function label(long) {
+    var dt = days[st.day], s = SL[st.slot], p = s.split(':'), m = +p[0] * 60 + +p[1] + 30;
+    var end = Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+    var day = DOW[dt.getDay()] + ', ' + dt.getDate() + ' ' + MON[dt.getMonth()];
+    return long ? day.charAt(0).toUpperCase() + day.slice(1) + ', ' + s + '-' + end : dt.getDate() + ' ' + MON[dt.getMonth()] + ', ' + s;
+  }
+  function render() {
+    [].forEach.call(daysEl.children, function (b, i) { b.setAttribute('aria-pressed', st.day === i); });
+    [].forEach.call(slotsEl.children, function (b, i) {
+      var tk = st.day !== null && taken(days[st.day], i);
+      b.disabled = st.day === null || tk; b.classList.toggle('taken', tk);
+      b.setAttribute('aria-label', SL[i] + (tk ? ', zajęte' : ''));
+      b.setAttribute('aria-pressed', st.slot === i);
+    });
+    var ok = st.day !== null && st.slot !== null;
+    $('#to2').disabled = !ok;
+    $('#chosen').textContent = ok ? 'Wybrano: ' + label() : (st.day === null ? 'Wybierz dzień i godzinę.' : 'Wybierz godzinę.');
+  }
+  render();
+  var bk1 = $('#bk1'), bk2 = $('#bk2'), bk3 = $('#bk3');
+  function show(el) { [bk1, bk2, bk3].forEach(function (x) { x.hidden = x !== el; }); }
+  $('#to2').addEventListener('click', function () { $('#chosen2').textContent = label() + ', 30 min online'; show(bk2); $('#f-name').focus(); });
+  $('#back1').addEventListener('click', function () { show(bk1); });
+  $('#again').addEventListener('click', function () { st.slot = null; render(); show(bk1); });
+  document.querySelectorAll('#prof .chip').forEach(function (b) {
+    b.addEventListener('click', function () { document.querySelectorAll('#prof .chip').forEach(function (x) { x.setAttribute('aria-checked', x === b); }); });
+  });
+  var MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  bk2.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('#f-name').value.trim(), mail = $('#f-mail').value.trim(), okN = !!name, okM = MAIL.test(mail);
+    $('#e-name').hidden = okN; $('#e-mail').hidden = okM;
+    $('#f-name').setAttribute('aria-invalid', !okN); $('#f-mail').setAttribute('aria-invalid', !okM);
+    if (!okN) { $('#f-name').focus(); return; }
+    if (!okM) { $('#f-mail').focus(); return; }
+    var tops = PAINS.filter(function (p, i) { return sel[i]; }).map(function (p) { return p[0]; });
+    $('#bye').textContent = 'Do zobaczenia, ' + name.split(' ')[0] + '.';
+    $('#d-when').textContent = label(true);
+    $('#d-where').textContent = 'Link do Google Meet w zaproszeniu na ' + mail;
+    $('#d-topics').textContent = tops.length ? tops.join(' · ') : 'Pomożemy wybrać pierwszy proces';
+    var dt = days[st.day], p = SL[st.slot].split(':'), start = new Date(dt); start.setHours(+p[0], +p[1], 0, 0);
+    var end = new Date(start.getTime() + 18e5);
+    function f(x) { return x.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
+    var title = 'Bezpłatny audyt AI (30 min)';
+    $('#gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + f(start) + '/' + f(end) + '&details=' + encodeURIComponent('Rozmowa online z automatyzacja-ai.com');
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//automatyzacja-ai//PL', 'BEGIN:VEVENT', 'UID:' + Date.now() + '@automatyzacja-ai.com', 'DTSTAMP:' + f(new Date()), 'DTSTART:' + f(start), 'DTEND:' + f(end), 'SUMMARY:' + title, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    $('#ics').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+    show(bk3); bk3.focus();
+  });
+
+  /* Newsletter i kontakt (makieta, bez wysyłki) */
+  function mini(formSel, inputSel, msgSel, okText) {
+    $(formSel).addEventListener('submit', function (e) {
+      e.preventDefault();
+      var m = $(msgSel);
+      if (!MAIL.test($(inputSel).value.trim())) { m.textContent = 'Podaj adres e-mail w formacie imie@firma.pl.'; m.style.color = 'var(--accent-text)'; return; }
+      m.textContent = okText; m.style.color = ''; m.classList.add('ok');
+    });
+  }
+  mini('#nl', '#nl-mail', '#nl-msg', 'Lista jest w drodze na Twoją skrzynkę.');
+  mini('#contact', '#c-mail', '#c-note', 'Dziękujemy. Odpiszemy w ciągu jednego dnia roboczego.');
+
+  document.querySelectorAll('.menu-panel a').forEach(function (a) { a.addEventListener('click', function () { $('.menu').open = false; }); });
+})();
+</script>
+<script src="assets/raport-pdf.js"></script>
+<script src="assets/reader.js"></script>
+</body>
+</html>
